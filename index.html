@@ -336,6 +336,7 @@
   <div class="wrap">
     <p>☀️ <b>Guia Solar da Costa</b> — feito pra vizinhança se ajudar.</p>
     <p>Dúvidas, correção de anúncio ou destaque: <a id="adminLink" href="#" target="_blank" rel="noopener">falar com o administrador no WhatsApp</a></p>
+    <p>✉️ E-mail oficial: <a href="mailto:guiasolardacosta@gmail.com">guiasolardacosta@gmail.com</a></p>
     <nav class="footnav"><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="contato.html">Contato</a><a href="termos.html">Termos de Uso</a></nav>
     <p class="visits">👀 <span id="visitCount">–</span> visitas registradas</p>
     <p style="opacity:.75">© <span id="year"></span> Guia Solar da Costa</p>
@@ -404,7 +405,7 @@
         Se a mensalidade do destaque não for paga, o anúncio fica <b>oculto temporariamente</b> (o cadastro não é excluído) e volta a ser exibido assim que você regularizar, sem novo cadastro.
         <div class="pixkey"><code id="pixKeyText"></code>
           <button type="button" class="btn btn-green" id="copyPix">Copiar Pix</button></div>
-        <small>Chave Pix acima é só pra renovação futura (não pague agora).</small>
+        <small>Chave Pix oficial do Guia (e-mail): guiasolardacosta@gmail.com — só pra renovação futura (não pague agora).</small>
       </div>
 
       <label class="consent" id="consentBox" for="fAceite">
@@ -434,7 +435,7 @@
       e preencha FIREBASE abaixo (Configurações do projeto > Seus apps > Web).
       A apiKey web pode ficar no site: quem protege são as regras.
       Enquanto estiver vazio, funciona com localStorage (modo teste).
-   2) PIX: troque pela sua chave Pix real.
+   2) PIX: chave oficial guiasolardacosta@gmail.com.
    3) ADMIN_WHATSAPP: seu WhatsApp com DDD (só números).
    ===================================================================== */
 const CONFIG = {
@@ -446,7 +447,7 @@ const CONFIG = {
     messagingSenderId: "",
     appId: ""
   },
-  PIX_KEY: "COLOQUE-SUA-CHAVE-PIX-AQUI",
+  PIX_KEY: "guiasolardacosta@gmail.com",
   PIX_NOME: "Guia Solar da Costa",
   ADMIN_WHATSAPP: "71992756180",
   // Planos do Destaque: 1o mes gratis, 2o mes R$ 5, 3o mes em diante R$ 10/mes.
