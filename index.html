@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guia Solar da Costa — Serviços e fornecedores da região</title>
+<meta name="description" content="Encontre fornecedores e serviços no Condomínio Solar da Costa e região: comida, gás, manutenção, transporte, estética, saúde e mais. Divulgue seu negócio grátis ou em destaque por R$ 5/mês.">
+<meta property="og:title" content="☀️ Guia Solar da Costa">
+<meta property="og:description" content="Serviços e fornecedores do condomínio e da região, direto no WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Guia Solar da Costa">
+<link rel="canonical" href="https://guiasolarcosta.netlify.app/">
+<meta property="og:url" content="https://guiasolarcosta.netlify.app/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<!-- AdSense: apos aprovacao, cole aqui o script com seu ca-pub-XXXX (nao inventar ID) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Guia Solar da Costa","url":"https://guiasolarcosta.netlify.app/","description":"Catalogo de servicos e fornecedores do Condominio Solar da Costa e regiao, com contato direto no WhatsApp.","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":"https://guiasolarcosta.netlify.app/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+<style>
+  :root{
+    --navy:#0b2a4a; --navy2:#123a63; --orange:#ff7a1a; --amber:#ffb703;
+    --teal:#0e9594; --green:#25d366; --green-dark:#128c4b;
+    --bg:#f4f7fb; --card:#ffffff; --ink:#16283c; --muted:#5b7186;
+    --line:#e2eaf2; --radius:18px; --shadow:0 8px 28px rgba(11,42,74,.10);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg); color:var(--ink); line-height:1.5}
+  a{color:inherit}
+  button{font-family:inherit; cursor:pointer}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 16px}
+
+  /* ---------- Header / Hero ---------- */
+  header{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 55%,#17557f 100%);
+         color:#fff; padding:18px 0 26px; position:relative; overflow:hidden}
+  header::after{content:""; position:absolute; right:-90px; top:-90px; width:280px; height:280px;
+    border-radius:50%; background:radial-gradient(circle,rgba(255,183,3,.55),rgba(255,122,26,.15) 60%,transparent 70%)}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:1}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.15rem; letter-spacing:.2px}
+  .logo .sun{font-size:1.7rem; line-height:1}
+  .logo small{display:block; font-weight:500; font-size:.72rem; opacity:.85; letter-spacing:.4px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:999px;
+       padding:11px 20px; font-weight:700; font-size:.95rem; text-decoration:none; transition:transform .15s, box-shadow .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-orange{background:linear-gradient(135deg,var(--orange),var(--amber)); color:#fff;
+              box-shadow:0 6px 18px rgba(255,122,26,.4)}
+  .btn-ghost{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35)}
+  .btn-green{background:var(--green); color:#fff}
+  .btn-outline{background:#fff; color:var(--navy); border:1.5px solid var(--line)}
+  .hero{position:relative; z-index:1; text-align:center; padding:26px 0 6px}
+  .hero h1{margin:0 0 8px; font-size:clamp(1.6rem,5.5vw,2.5rem); line-height:1.15}
+  .hero h1 .hl{color:var(--amber)}
+  .hero p{margin:0 auto 20px; max-width:560px; opacity:.92; font-size:1rem}
+  .searchbox{display:flex; gap:8px; max-width:640px; margin:0 auto; background:#fff; border-radius:999px;
+             padding:6px; box-shadow:0 12px 32px rgba(0,0,0,.25)}
+  .searchbox input{flex:1; min-width:0; border:0; outline:0; font-size:1rem; padding:10px 14px; border-radius:999px; color:var(--ink)}
+  .searchbox button{flex:none}
+  .hero-stats{display:flex; justify-content:center; gap:26px; margin-top:20px; flex-wrap:wrap}
+  .hero-stats div{text-align:center}
+  .hero-stats b{display:block; font-size:1.25rem; color:var(--amber)}
+  .hero-stats span{font-size:.78rem; opacity:.85}
+
+  /* ---------- Categorias ---------- */
+  .cats{display:flex; gap:9px; overflow-x:auto; padding:18px 16px 6px; max-width:1080px; margin:0 auto;
+        scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .chip{flex:none; border:1.5px solid var(--line); background:#fff; color:var(--ink);
+        border-radius:999px; padding:9px 16px; font-weight:600; font-size:.9rem; transition:all .15s}
+  .chip.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+
+  .toolbar{display:flex; align-items:center; justify-content:space-between; gap:10px;
+           max-width:1080px; margin:0 auto; padding:12px 16px 2px; flex-wrap:wrap}
+  .toolbar .count{color:var(--muted); font-size:.9rem}
+  .toolbar select{border:1.5px solid var(--line); background:#fff; border-radius:10px;
+                  padding:8px 10px; font-size:.9rem; color:var(--ink)}
+  .toggle{display:inline-flex; align-items:center; gap:7px; font-size:.9rem; font-weight:600; cursor:pointer}
+  .toggle input{width:18px; height:18px; accent-color:var(--orange)}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px;
+        max-width:1080px; margin:0 auto; padding:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; position:relative}
+  .card.featured{border:2px solid var(--amber);
+        background:linear-gradient(180deg,#fffaf0,#fff 55%)}
+  .badge{position:absolute; top:14px; right:14px; background:linear-gradient(135deg,var(--orange),var(--amber));
+         color:#fff; font-size:.7rem; font-weight:800; letter-spacing:.4px; padding:4px 10px; border-radius:999px}
+  .card .cat{font-size:.74rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--teal)}
+  .card h3{margin:0; font-size:1.12rem; line-height:1.3; padding-right:74px}
+  .card .desc{margin:0; color:var(--muted); font-size:.93rem; flex:1}
+  .card .meta{display:flex; flex-wrap:wrap; gap:6px; font-size:.8rem; color:var(--muted)}
+  .tag{background:#eef4fa; border-radius:999px; padding:3px 10px; font-weight:600}
+  .card .actions{display:flex; gap:8px; margin-top:6px}
+  .card .actions .btn{flex:1; padding:11px 10px; font-size:.92rem}
+  .card .actions .share{flex:none; width:46px; padding:11px 0}
+  .empty{grid-column:1/-1; text-align:center; padding:44px 20px; background:#fff;
+         border:1.5px dashed var(--line); border-radius:var(--radius); color:var(--muted)}
+  .empty .big{font-size:2.6rem; display:block; margin-bottom:8px}
+  .loading{grid-column:1/-1; text-align:center; padding:36px; color:var(--muted)}
+
+  /* ---------- Planos ---------- */
+  .plans{max-width:1080px; margin:8px auto 0; padding:10px 16px 6px}
+  .plans h2{text-align:center; margin:18px 0 4px; font-size:1.45rem}
+  .plans .sub{text-align:center; color:var(--muted); margin:0 0 18px}
+  .plan-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; max-width:720px; margin:0 auto}
+  .plan{background:#fff; border:1.5px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .plan.hot{border:2px solid var(--amber); position:relative}
+  .plan h3{margin:0 0 2px; font-size:1.05rem}
+  .plan .price{font-size:1.9rem; font-weight:800; color:var(--navy)}
+  .plan .price small{font-size:.85rem; font-weight:600; color:var(--muted)}
+  .plan ul{margin:12px 0 18px; padding:0; list-style:none; color:var(--muted); font-size:.93rem}
+  .plan li{padding:4px 0 4px 26px; position:relative}
+  .plan li::before{content:"✓"; position:absolute; left:2px; color:var(--teal); font-weight:800}
+  .plan .btn{width:100%}
+
+  .how{max-width:1080px; margin:0 auto; padding:26px 16px 8px}
+  .how h2{text-align:center; margin:0 0 16px; font-size:1.3rem}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+  .step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; text-align:center}
+  .step .n{width:38px; height:38px; margin:0 auto 8px; border-radius:50%; display:grid; place-items:center;
+           background:linear-gradient(135deg,var(--orange),var(--amber)); color:#fff; font-weight:800}
+  .step p{margin:0; color:var(--muted); font-size:.92rem}
+  .step b{color:var(--ink)}
+
+  footer{background:var(--navy); color:#dbe7f3; margin-top:34px; padding:28px 0 96px; text-align:center; font-size:.9rem}
+  footer a{color:var(--amber); font-weight:700; text-decoration:none}
+  .launch{background:linear-gradient(135deg,var(--orange),var(--amber)); color:#fff; text-align:center;
+    padding:12px 16px; font-weight:800; font-size:.98rem}
+  .launch small{display:block; font-weight:600; opacity:.95}
+  .footnav{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin:14px 0}
+  .visits{opacity:.9; font-size:.88rem}
+
+  /* ---------- FAB + Modal ---------- */
+  .fab{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:40;
+       box-shadow:0 10px 26px rgba(255,122,26,.5); padding:14px 22px; font-size:1rem}
+  .overlay{position:fixed; inset:0; background:rgba(8,28,48,.62); z-index:50; display:none;
+           align-items:flex-end; justify-content:center; backdrop-filter:blur(3px)}
+  .overlay.open{display:flex}
+  .sheet{background:#fff; width:100%; max-width:560px; max-height:92dvh; overflow-y:auto;
+         border-radius:22px 22px 0 0; padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+         animation:up .25s ease}
+  @media(min-width:640px){ .overlay{align-items:center} .sheet{border-radius:22px} }
+  @keyframes up{from{transform:translateY(40px); opacity:.4} to{transform:none; opacity:1}}
+  .sheet h2{margin:0 0 4px; font-size:1.3rem}
+  .sheet .sub{color:var(--muted); margin:0 0 16px; font-size:.93rem}
+  .close{float:right; border:0; background:#eef4fa; width:36px; height:36px; border-radius:50%;
+         font-size:1.05rem; color:var(--navy)}
+  label{display:block; font-weight:700; font-size:.88rem; margin:14px 0 6px}
+  label .req{color:var(--orange)}
+  input[type=text],input[type=tel],textarea,select.field{width:100%; border:1.5px solid var(--line);
+    border-radius:12px; padding:12px 14px; font-size:1rem; font-family:inherit; color:var(--ink); background:#fff}
+  textarea{resize:vertical; min-height:76px}
+  input:focus,textarea:focus,select.field:focus{outline:2px solid var(--amber); border-color:transparent}
+  .hint{font-size:.8rem; color:var(--muted); margin-top:4px}
+  .plan-pick{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px}
+  .plan-pick label{margin:0; border:1.5px solid var(--line); border-radius:14px; padding:13px; cursor:pointer; font-weight:600}
+  .plan-pick input{accent-color:var(--orange); margin-right:6px}
+  .plan-pick .p{font-size:1.25rem; font-weight:800; color:var(--navy); display:block; margin:2px 0}
+  .plan-pick small{color:var(--muted); font-weight:500}
+  .plan-pick label.sel{border-color:var(--amber); background:#fffaf0}
+  .pixbox{display:none; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:14px; padding:14px; margin-top:14px; font-size:.92rem}
+  .pixbox.show{display:block}
+  .pixkey{display:flex; gap:8px; margin:8px 0}
+  .pixkey code{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    background:#fff; border:1px dashed #86efac; border-radius:10px; padding:10px; font-size:.9rem}
+  .pixkey button{flex:none}
+  .submit{width:100%; margin-top:20px; padding:15px; font-size:1.02rem}
+  .form-msg{display:none; margin-top:14px; border-radius:12px; padding:13px; font-size:.93rem}
+  .form-msg.ok{display:block; background:#f0fdf4; border:1px solid #bbf7d0}
+  .form-msg.err{display:block; background:#fef2f2; border:1px solid #fecaca}
+  .toast{position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(20px); z-index:60;
+    background:var(--navy); color:#fff; padding:12px 20px; border-radius:999px; font-weight:600; font-size:.92rem;
+    opacity:0; pointer-events:none; transition:all .25s; max-width:92vw; text-align:center}
+  .toast.show{opacity:1; transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo"><span class="sun">☀️</span>
+        <span>Guia Solar da Costa<small>CONDOMÍNIO • REGIÃO • VIZINHANÇA</small></span>
+      </div>
+      <button class="btn btn-orange" data-open-form>Cadastrar negócio</button>
+    </div>
+    <div class="hero">
+      <h1>Precisou de um serviço?<br>Acha aqui, <span class="hl">pertinho de você</span> 🏠</h1>
+      <p>Fornecedores e prestadores do Condomínio Solar da Costa e da região, com contato direto no WhatsApp — sem ficar perguntando no grupo.</p>
+      <form class="searchbox" id="searchForm">
+        <input id="searchInput" type="text" placeholder="Buscar: pizza, gás, encanador, unha…" autocomplete="off" aria-label="Buscar fornecedor">
+        <button class="btn btn-orange" type="submit">Buscar</button>
+      </form>
+      <div class="hero-stats">
+        <div><b id="statTotal">–</b><span>negócios no guia</span></div>
+        <div><b>8</b><span>categorias</span></div>
+        <div><b>R$ 0</b><span>pra divulgar</span></div>
+        <div><b id="statVisits">–</b><span>visitas ao guia</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="launch">🎉 LANÇAMENTO: 1º mês de Destaque GRÁTIS pra quem cadastrar agora!<small>Cadastro gratuito pra todos • Destaque dourado no topo sem pagar no primeiro mês • Depois, só R$ 5/mês pra manter</small></div>
+
+<nav class="cats" id="cats" aria-label="Categorias"></nav>
+
+<div class="toolbar">
+  <span class="count" id="countLabel"></span>
+  <label class="toggle"><input type="checkbox" id="onlyFeatured"> ⭐ Só destaques</label>
+  <select id="sortSel" aria-label="Ordenar">
+    <option value="destaque">Destaques primeiro</option>
+    <option value="recente">Mais recentes</option>
+    <option value="az">Nome (A–Z)</option>
+  </select>
+</div>
+
+<main class="grid" id="grid"><div class="loading">Carregando fornecedores…</div></main>
+
+<section class="plans" id="planos">
+  <h2>Divulgue seu negócio 📣</h2>
+  <p class="sub">Apareça pra vizinhança inteira. Comece grátis — e no lançamento, o Destaque também é grátis no primeiro mês.</p>
+  <div class="plan-grid">
+    <div class="plan">
+      <h3>🆓 Grátis</h3>
+      <div class="price">R$ 0</div>
+      <ul>
+        <li>Anúncio no guia com busca e categoria</li>
+        <li>Botão direto pro seu WhatsApp</li>
+        <li>Sem prazo de validade</li>
+      </ul>
+      <button class="btn btn-outline" data-open-form data-plan="gratis">Cadastrar grátis</button>
+    </div>
+    <div class="plan hot">
+      <span class="badge">MAIS VISÍVEL</span>
+      <h3>⭐ Destaque</h3>
+      <div class="price">R$ 0 <small>1º mês • depois R$ 5/mês</small></div>
+      <ul>
+        <li>Tudo do plano grátis</li>
+        <li>Card dourado no topo da lista e da categoria</li>
+        <li>Selo “Destaque” no anúncio</li>
+        <li><b>1º mês grátis no lançamento</b> — sem Pix agora</li>
+        <li>Depois, renovação simples via Pix (R$ 5/mês)</li>
+      </ul>
+      <button class="btn btn-orange" data-open-form data-plan="destaque">Quero destaque grátis no 1º mês</button>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><p><b>Cadastre</b> seu negócio em 1 minuto: nome, categoria e WhatsApp.</p></div>
+    <div class="step"><div class="n">2</div><p><b>A gente confere</b> e publica no guia (normalmente no mesmo dia).</p></div>
+    <div class="step"><div class="n">3</div><p><b>Receba pedidos</b> direto no seu WhatsApp, sem intermediário.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>☀️ <b>Guia Solar da Costa</b> — feito pra vizinhança se ajudar.</p>
+    <p>Dúvidas, correção de anúncio ou destaque: <a id="adminLink" href="#" target="_blank" rel="noopener">falar com o administrador no WhatsApp</a></p>
+    <nav class="footnav"><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="contato.html">Contato</a><a href="termos.html">Termos de Uso</a></nav>
+    <p class="visits">👀 <span id="visitCount">–</span> visitas registradas</p>
+    <p style="opacity:.75">© <span id="year"></span> Guia Solar da Costa</p>
+  </div>
+</footer>
+
+<button class="btn btn-orange fab" data-open-form>＋ Divulgar meu negócio</button>
+
+<!-- ===== Modal de cadastro ===== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet">
+    <button class="close" id="closeForm" aria-label="Fechar">✕</button>
+    <h2 id="formTitle">Cadastrar fornecedor</h2>
+    <p class="sub">Divulgue seu serviço para os vizinhos. Leva 1 minuto 🙂</p>
+    <form id="supplierForm" novalidate>
+      <label for="fNome">Nome do negócio <span class="req">*</span></label>
+      <input id="fNome" type="text" maxlength="80" placeholder="Ex.: Pizza da Maria" required>
+
+      <label for="fCategoria">Categoria <span class="req">*</span></label>
+      <select id="fCategoria" class="field" required></select>
+
+      <label for="fWhats">WhatsApp (só números, com DDD) <span class="req">*</span></label>
+      <input id="fWhats" type="tel" inputmode="numeric" maxlength="15" placeholder="Ex.: 71999999999" required>
+      <div class="hint">É pra esse número que os clientes vão chamar.</div>
+
+      <label for="fDescricao">Descrição / horário</label>
+      <textarea id="fDescricao" maxlength="280" placeholder="Ex.: Pizzas artesanais, entrega no condomínio. Seg a sáb, 18h às 23h."></textarea>
+
+      <label for="fTag">Palavra-chave <span class="req">*</span></label>
+      <input id="fTag" type="text" maxlength="60" placeholder="Ex.: pizza, lanche, açaí" required>
+      <div class="hint">Palavras que o vizinho digitaria pra te encontrar. Separe por vírgula.</div>
+
+      <label for="fBairro">Bairro / condomínio</label>
+      <input id="fBairro" type="text" maxlength="60" placeholder="Ex.: Solar da Costa, Vila de Abrantes…">
+
+      <label>Plano</label>
+      <div class="plan-pick" id="planPick">
+        <label data-plan-label="gratis">
+          <input type="radio" name="plano" value="gratis" checked> 🆓 Grátis
+          <span class="p">R$ 0</span><small>Anúncio normal no guia</small>
+        </label>
+        <label data-plan-label="destaque">
+          <input type="radio" name="plano" value="destaque"> ⭐ Destaque
+          <span class="p">R$ 0 no 1º mês</span><small>Topo + card dourado • depois R$ 5/mês</small>
+        </label>
+      </div>
+
+      <div class="pixbox" id="pixBox">
+        <b>🎉 Lançamento: Destaque GRÁTIS no 1º mês!</b><br>
+        Você não paga nada agora. Seu card dourado fica ativo por 30 dias após a aprovação.
+        Depois desse período, pra manter o destaque é só <b>R$ 5,00/mês via Pix</b> — a gente te lembra no WhatsApp perto do vencimento. Se não quiser renovar, seu anúncio continua no guia grátis.
+        <div class="pixkey"><code id="pixKeyText"></code>
+          <button type="button" class="btn btn-green" id="copyPix">Copiar Pix</button></div>
+        <small>Chave Pix acima é só pra renovação futura (não pague agora).</small>
+      </div>
+
+      <button class="btn btn-orange submit" type="submit" id="submitBtn">Publicar anúncio</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — edite aqui
+   ---------------------------------------------------------------------
+   1) SUPABASE (banco gratuito): crie o projeto, rode o supabase.sql
+      e cole abaixo a URL e a chave "anon public" (Settings > API).
+      Enquanto estiver vazio, o guia funciona com localStorage
+      (cadastros ficam só neste aparelho — bom pra testar o visual).
+   2) PIX: troque pela sua chave Pix real.
+   3) ADMIN_WHATSAPP: seu WhatsApp com DDD (só números).
+   ===================================================================== */
+const CONFIG = {
+  SUPABASE_URL: "",        // ex.: "https://abcdefgh.supabase.co"
+  SUPABASE_ANON_KEY: "",   // chave anon public (pode ficar no site, com RLS ligado)
+  PIX_KEY: "COLOQUE-SUA-CHAVE-PIX-AQUI",
+  PIX_NOME: "Guia Solar da Costa",
+  ADMIN_WHATSAPP: "71992756180",
+  DESTAQUE_PRECO: 5,
+  LANCAMENTO_DESTAQUE_GRATIS: true // 1o mes gratis; false = cobra Pix ja no cadastro
+};
+
+const CATEGORIES = [
+  { id:"todos",       label:"🌎 Todos" },
+  { id:"comida",      label:"🍕 Comida" },
+  { id:"agua-gas",    label:"💧 Água/Gás" },
+  { id:"manutencao",  label:"🔧 Manutenção" },
+  { id:"transporte",  label:"🚗 Transporte" },
+  { id:"servicos",    label:"💼 Serviços" },
+  { id:"estetica",    label:"💅 Estética" },
+  { id:"saude",       label:"🩺 Saúde" }
+];
+const catLabel = id => (CATEGORIES.find(c => c.id === id) || {}).label || id;
+
+/* Anúncio inicial do dono do guia (aparece mesmo com o banco vazio).
+   Edite ou apague à vontade. */
+const SEED = [{
+  id:"seed-1", nome:"Edicarlos — Sites e Sistemas", categoria:"servicos",
+  whatsapp:"71992756180",
+  descricao:"Criação de sites, biosites e pequenos sistemas para negócios locais. Orçamento sem compromisso.",
+  tag:"site, sistema, biosite, loja virtual", bairro:"Solar da Costa / região",
+  plano:"destaque", destaque:true, aprovado:true, created_at:"2026-12-23T00:00:00Z"
+}];
+
+const LS_KEY = "guiaSolarFornecedores_v1";
+const $ = s => document.querySelector(s);
+let suppliers = [];
+let activeCat = "todos";
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = s => String(s || "").replace(/\D/g, "");
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function waLink(number, text){
+  let n = digits(number);
+  if (n.length <= 11) n = "55" + n;
+  return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : "");
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3200);
+}
+const supabaseOn = () => !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+/* ---------- dados: Supabase (REST) com fallback localStorage ---------- */
+function loadLocal(){
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+  catch { return []; }
+}
+function saveLocal(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+
+async function fetchSupabase(){
+  const url = CONFIG.SUPABASE_URL.replace(/\/$/, "") +
+    "/rest/v1/fornecedores?select=*&aprovado=eq.true&order=destaque.desc,created_at.desc";
+  const r = await fetch(url, { headers: {
+    apikey: CONFIG.SUPABASE_ANON_KEY,
+    Authorization: "Bearer " + CONFIG.SUPABASE_ANON_KEY
+  }});
+  if (!r.ok) throw new Error("Supabase " + r.status);
+  return r.json();
+}
+
+async function insertSupabase(item){
+  const url = CONFIG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/fornecedores";
+  const r = await fetch(url, {
+    method: "POST",
+    headers: {
+      apikey: CONFIG.SUPABASE_ANON_KEY,
+      Authorization: "Bearer " + CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal"
+    },
+    body: JSON.stringify(item)
+  });
+  if (!r.ok) throw new Error("Supabase " + r.status);
+}
+
+async function loadSuppliers(){
+  let remote = [];
+  if (supabaseOn()){
+    try { remote = await fetchSupabase(); }
+    catch(e){ console.warn("Falha no Supabase, usando dados locais.", e); }
+  }
+  const local = loadLocal();
+  const seen = new Set(remote.map(s => norm(s.nome) + digits(s.whatsapp)));
+  suppliers = [...remote, ...local.filter(s => !seen.has(norm(s.nome) + digits(s.whatsapp)))];
+  if (!suppliers.length) suppliers = [...SEED];
+  else if (!suppliers.some(s => s.id === "seed-1")) suppliers = [...SEED, ...suppliers];
+  render();
+}
+
+/* ---------- renderização ---------- */
+function renderCats(){
+  $("#cats").innerHTML = CATEGORIES.map(c =>
+    `<button class="chip ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
+  ).join("");
+  document.querySelectorAll("[data-cat]").forEach(b =>
+    b.addEventListener("click", () => { activeCat = b.dataset.cat; renderCats(); render(); }));
+}
+
+function filtered(){
+  const q = norm($("#searchInput").value.trim());
+  const onlyFeat = $("#onlyFeatured").checked;
+  const sort = $("#sortSel").value;
+  let list = suppliers.filter(s => s.aprovado !== false);
+  if (activeCat !== "todos") list = list.filter(s => s.categoria === activeCat);
+  if (onlyFeat) list = list.filter(s => s.destaque);
+  if (q) list = list.filter(s =>
+    norm([s.nome, s.descricao, s.tag, s.bairro, catLabel(s.categoria)].join(" ")).includes(q));
+  const byDate = (a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0);
+  if (sort === "az") list.sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  else if (sort === "recente") list.sort(byDate);
+  else list.sort((a,b) => (b.destaque - a.destaque) || byDate(a,b));
+  return list;
+}
+
+function cardHTML(s){
+  const msg = `Olá, ${s.nome}! Vi seu anúncio no Guia Solar da Costa e queria mais informações.`;
+  const tags = String(s.tag || "").split(",").map(t => t.trim()).filter(Boolean).slice(0,4)
+    .map(t => `<span class="tag">#${esc(t)}</span>`).join("");
+  return `<article class="card ${s.destaque ? "featured" : ""}">
+    ${s.destaque ? `<span class="badge">⭐ DESTAQUE</span>` : ""}
+    <span class="cat">${esc(catLabel(s.categoria))}</span>
+    <h3>${esc(s.nome)}</h3>
+    <p class="desc">${esc(s.descricao || "Entre em contato pelo WhatsApp para saber mais.")}</p>
+    <div class="meta">${s.bairro ? `<span>📍 ${esc(s.bairro)}</span>` : ""}${tags}</div>
+    <div class="actions">
+      <a class="btn btn-green" href="${waLink(s.whatsapp, msg)}" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+      <button class="btn btn-outline share" data-share="${esc(s.nome)}" title="Compartilhar" aria-label="Compartilhar ${esc(s.nome)}">↗</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const list = filtered();
+  $("#statTotal").textContent = suppliers.filter(s => s.aprovado !== false).length;
+  $("#countLabel").textContent = list.length === 1 ? "1 negócio encontrado"
+    : list.length + " negócios encontrados";
+  $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
+    `<div class="empty"><span class="big">🔍</span>
+       <b>Nenhum negócio por aqui ainda.</b><br>
+       Conhece alguém que oferece esse serviço na região?<br><br>
+       <button class="btn btn-orange" data-open-form>Seja o primeiro a cadastrar</button></div>`;
+  bindOpenButtons();
+  document.querySelectorAll("[data-share]").forEach(b =>
+    b.addEventListener("click", () => shareGuide(b.dataset.share)));
+}
+
+async function shareGuide(nome){
+  const data = { title:"Guia Solar da Costa",
+    text:`Achei "${nome}" no Guia Solar da Costa ☀️ Serviços da nossa região:`,
+    url: location.href };
+  if (navigator.share){ try { await navigator.share(data); } catch {} }
+  else { await navigator.clipboard.writeText(data.text + " " + data.url); toast("Link copiado! 📋"); }
+}
+
+/* ---------- formulário ---------- */
+function openForm(plan){
+  $("#overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (plan) selectPlan(plan);
+}
+function closeForm(){
+  $("#overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function selectPlan(plan){
+  document.querySelectorAll('input[name="plano"]').forEach(r => r.checked = r.value === plan);
+  document.querySelectorAll("[data-plan-label]").forEach(l =>
+    l.classList.toggle("sel", l.dataset.planLabel === plan));
+  $("#pixBox").classList.toggle("show", plan === "destaque");
+  $("#submitBtn").textContent = plan === "destaque"
+    ? (CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? "Enviar cadastro (destaque grátis 1º mês)" : "Enviar cadastro (destaque R$ 5/mês)") : "Publicar anúncio grátis";
+}
+function bindOpenButtons(){
+  document.querySelectorAll("[data-open-form]").forEach(b => {
+    if (b.dataset.bound) return; b.dataset.bound = "1";
+    b.addEventListener("click", () => openForm(b.dataset.plan));
+  });
+}
+
+async function onSubmit(e){
+  e.preventDefault();
+  const msg = $("#formMsg"); msg.className = "form-msg"; msg.textContent = "";
+  const nome = $("#fNome").value.trim();
+  const categoria = $("#fCategoria").value;
+  const whatsapp = digits($("#fWhats").value);
+  const descricao = $("#fDescricao").value.trim();
+  const tag = $("#fTag").value.trim();
+  const bairro = $("#fBairro").value.trim();
+  const plano = document.querySelector('input[name="plano"]:checked').value;
+
+  const fail = t => { msg.className = "form-msg err"; msg.textContent = "⚠️ " + t; };
+  if (!nome) return fail("Informe o nome do negócio.");
+  if (!categoria) return fail("Escolha uma categoria.");
+  if (whatsapp.length < 10 || whatsapp.length > 11)
+    return fail("WhatsApp inválido: digite DDD + número (10 ou 11 dígitos).");
+  if (!tag) return fail("Informe pelo menos uma palavra-chave.");
+
+  const item = { nome, categoria, whatsapp, descricao, tag, bairro, plano,
+                 destaque:false, aprovado:false };
+  const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Enviando…";
+
+  let savedRemote = false;
+  if (supabaseOn()){
+    try { await insertSupabase(item); savedRemote = true; }
+    catch(err){ console.warn(err); }
+  }
+  if (!savedRemote){
+    // Fallback local: aparece na hora neste aparelho (modo teste/sem banco)
+    const local = loadLocal();
+    local.unshift({ ...item, id:"local-" + Date.now(), aprovado:true,
+                    destaque: plano === "destaque", created_at:new Date().toISOString() });
+    saveLocal(local);
+  }
+
+  btn.disabled = false; selectPlan(plano);
+  msg.className = "form-msg ok";
+  msg.innerHTML = plano === "destaque"
+    ? CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? `✅ <b>Cadastro enviado!</b> No lançamento seu <b>Destaque é grátis no 1º mês</b> 🎉 A gente aprova e ativa o card dourado por 30 dias. Depois, renovação opcional de R$ ${CONFIG.DESTAQUE_PRECO},00/mês via Pix.` : `✅ <b>Cadastro enviado!</b> Agora faça o Pix de <b>R$ ${CONFIG.DESTAQUE_PRECO},00</b> e mande o comprovante no WhatsApp do administrador.`
+    : `✅ <b>Cadastro enviado!</b> ${savedRemote
+        ? "A gente confere e publica no guia, normalmente no mesmo dia."
+        : "Seu anúncio já aparece aqui neste aparelho (banco ainda não conectado — veja o README)."}`;
+  e.target.reset(); selectPlan("gratis");
+  await loadSuppliers();
+  toast("Cadastro enviado! 🎉");
+}
+
+
+/* ---------- contador de visitas ---------- */
+const LS_VISITS="guiaSolarVisitas_v1", LS_VISITED="guiaSolarVisitouHoje";
+async function registerVisit(){
+  // 1 visita por aparelho/dia (evita inflar com refresh)
+  const today=new Date().toISOString().slice(0,10);
+  const already=localStorage.getItem(LS_VISITED)===today;
+  let total=parseInt(localStorage.getItem(LS_VISITS)||"0",10);
+  if(!already){
+    localStorage.setItem(LS_VISITED,today);
+    total+=1; localStorage.setItem(LS_VISITS,String(total));
+    if(supabaseOn()){
+      try{
+        await fetch(CONFIG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/visitas",{method:"POST",
+          headers:{apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+          body:JSON.stringify({pagina:location.pathname,referrer:document.referrer||null})});
+      }catch(e){console.warn("visita nao registrada",e)}
+    }
+  }
+  if(supabaseOn()){
+    try{
+      const r=await fetch(CONFIG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/visitas?select=id",{headers:{apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY,Prefer:"count=exact",Range:"0-0"}});
+      const cr=r.headers.get("content-range");
+      if(cr && cr.includes("/")) total=parseInt(cr.split("/")[1],10)||total;
+    }catch(e){}
+  }
+  const fmt=total.toLocaleString("pt-BR");
+  const a=$("#statVisits"), b=$("#visitCount");
+  if(a) a.textContent=fmt; if(b) b.textContent=fmt;
+}
+
+/* ---------- inicialização ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  $("#year").textContent = new Date().getFullYear();
+  $("#adminLink").href = waLink(CONFIG.ADMIN_WHATSAPP,
+    "Olá! Vim pelo Guia Solar da Costa e quero falar sobre um anúncio.");
+  $("#pixKeyText").textContent = CONFIG.PIX_KEY;
+  const _pr=$("#pixReceipt"); if(_pr) _pr.href = waLink(CONFIG.ADMIN_WHATSAPP, "Olá! Quero renovar meu Destaque no Guia Solar da Costa.");
+  $("#fCategoria").innerHTML = `<option value="">Selecione…</option>` +
+    CATEGORIES.filter(c => c.id !== "todos")
+      .map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+
+  renderCats();
+  bindOpenButtons();
+  registerVisit();
+  loadSuppliers();
+
+  $("#searchForm").addEventListener("submit", e => {
+    e.preventDefault(); render();
+    $("#grid").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  $("#searchInput").addEventListener("input", render);
+  $("#onlyFeatured").addEventListener("change", render);
+  $("#sortSel").addEventListener("change", render);
+  $("#closeForm").addEventListener("click", closeForm);
+  $("#overlay").addEventListener("click", e => { if (e.target === e.currentTarget) closeForm(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeForm(); });
+  document.querySelectorAll('input[name="plano"]').forEach(r =>
+    r.addEventListener("change", () => selectPlan(r.value)));
+  $("#copyPix").addEventListener("click", async () => {
+    await navigator.clipboard.writeText(CONFIG.PIX_KEY);
+    toast("Chave Pix copiada! 📋");
+  });
+  $("#supplierForm").addEventListener("submit", onSubmit);
+  selectPlan("gratis");
+});
+</script>
+</body>
+</html>
