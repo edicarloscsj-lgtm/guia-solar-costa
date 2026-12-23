@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guia Solar da Costa — Serviços e fornecedores da região</title>
-<meta name="description" content="Encontre fornecedores e serviços no Condomínio Solar da Costa e região: comida, gás, manutenção, transporte, estética, saúde e mais. Divulgue seu negócio grátis ou em destaque: 1º mês grátis, 2º mês R$ 5 e R$ 10/mês do 3º mês em diante.">
+<meta name="description" content="Encontre fornecedores e serviços no Condomínio Solar da Costa e região: comida, gás, manutenção, transporte, estética, saúde e mais. Cadastro gratuito para todos. Destaque opcional por R$ 10/mês.">
 <meta property="og:title" content="☀️ Guia Solar da Costa">
 <meta property="og:description" content="Serviços e fornecedores do condomínio e da região, direto no WhatsApp.">
 <meta property="og:type" content="website">
@@ -230,6 +230,55 @@
   .top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   #installBtn{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
   #installBtn[hidden]{display:none}
+
+  /* Redesign clean 2026-12-23 */
+  :root{--navy:#17365d;--navy2:#234876;--orange:#f59e0b;--amber:#fbbf24;--teal:#0f766e;--bg:#f8fafc;--line:#e5e7eb;--ink:#1f2937;--muted:#64748b;--shadow:0 2px 10px rgba(15,23,42,.06);--radius:14px}
+  header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .logo,.hero h1{color:var(--navy)} .hero p{color:var(--muted)} .hero h1 .hl{color:#d97706}
+  .hero-stats b{color:var(--navy)} .searchbox{border:1px solid var(--line);box-shadow:var(--shadow)}
+  .btn-orange{background:#f59e0b;color:#fff} .launch{background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa}
+  .chip.active{background:#17365d} .card.featured{border:2px solid #f59e0b;background:#fffdf5}
+  .badge{background:#f59e0b} .weather{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  footer{background:#f1f5f9;color:#475569} footer a{color:#b45309}
+  #installBtn{background:#fff;color:var(--navy);border-color:var(--line)}
+
+  /* ---------- Passatempo: jogos leves 100% offline ---------- */
+  .passatempo{max-width:1080px;margin:28px auto 0;padding:0 16px}
+  .passatempo h2{margin:0 0 4px;color:var(--navy);font-size:1.45rem}
+  .passatempo .sub{margin:0 0 14px;color:var(--muted)}
+  .game-tabs{display:flex;gap:9px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .game-tabs::-webkit-scrollbar{display:none}
+  .game-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .game-panel[hidden]{display:none}
+  .game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .game-head h3{margin:0;color:var(--navy)}
+  .game-score{font-weight:800;color:var(--navy);background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:5px 12px;font-size:.9rem}
+  .game-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .game-canvas{max-width:100%;height:auto;background:#0f172a;border-radius:12px;touch-action:none}
+  .game-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .game-btn{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;min-width:52px;min-height:48px;padding:10px 14px;font-weight:800;font-size:1rem}
+  .game-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#fff}
+  .game-btn:active{transform:scale(.96)}
+  .dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center}
+  .dpad .game-btn{min-width:56px;padding:10px 0}
+  .dpad .spacer{visibility:hidden}
+  .game-msg{min-height:1.5em;text-align:center;color:var(--muted);font-weight:600;margin:0}
+  .sudoku-grid{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,405px);border:2.5px solid var(--navy);border-radius:8px;overflow:hidden;background:#fff}
+  .sudoku-cell{aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;color:#b45309;font-size:clamp(1rem,4.5vw,1.35rem);font-weight:700;padding:0}
+  .sudoku-cell:nth-child(3n){border-right:2px solid var(--navy)}
+  .sudoku-cell:nth-child(9n){border-right:0}
+  .sudoku-cell.given{color:var(--navy);background:#f1f5f9}
+  .sudoku-cell.selected{background:#fef3c7;box-shadow:inset 0 0 0 2px #f59e0b}
+  .sudoku-cell.error{background:#fee2e2;color:#b91c1c}
+  .sudoku-pad{display:grid;grid-template-columns:repeat(5,52px);gap:7px;justify-content:center}
+  .word-grid{display:grid;grid-template-columns:repeat(11,1fr);width:min(100%,440px);gap:3px}
+  .word-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:7px;background:#f8fafc;color:var(--navy);font-weight:800;font-size:clamp(.78rem,3.4vw,1rem);padding:0}
+  .word-cell.start{background:#fef3c7;border-color:#f59e0b}
+  .word-cell.found{background:#dcfce7;border-color:#22c55e;color:#166534}
+  .word-list{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:0}
+  .word-list li{background:#f1f5f9;border-radius:999px;padding:4px 11px;font-weight:700;font-size:.85rem;color:var(--navy)}
+  .word-list li.found{background:#dcfce7;color:#166534;text-decoration:line-through}
+  @media (max-width:520px){.game-panel{padding:13px 10px}.sudoku-pad{grid-template-columns:repeat(5,48px)}}
 </style>
 </head>
 <body>
@@ -240,7 +289,7 @@
       <div class="logo"><span class="sun">☀️</span>
         <span>Guia Solar da Costa<small>CONDOMÍNIO • REGIÃO • VIZINHANÇA</small></span>
       </div>
-      <div class="top-actions"><button class="btn" id="installBtn" type="button" hidden>📲 Instalar app</button><button class="btn btn-orange" data-open-form>Cadastrar negócio</button></div>
+      <div class="top-actions"><a class="btn btn-outline" href="#passatempo">🎮 Passatempo</a><button class="btn" id="installBtn" type="button" hidden>📲 Instalar app</button><button class="btn btn-orange" data-open-form>Cadastrar negócio</button></div>
     </div>
     <div class="hero">
       <h1>Precisou de um serviço?<br>Acha aqui, <span class="hl">pertinho de você</span> 🏠</h1>
@@ -251,14 +300,14 @@
       </form>
       <div class="hero-stats">
         <div><b id="statTotal">–</b><span>negócios no guia</span></div>
-        <div><b>8</b><span>categorias</span></div>
+        <div><b id="statCats">–</b><span>categorias</span></div>
         <div><b>R$ 0</b><span>pra divulgar</span></div>
         <div><b id="statVisits">–</b><span>visitas ao guia</span></div>
       </div>
     </div>
   </div>
 </header>
-<div class="launch">🎉 LANÇAMENTO: 1º mês de Destaque GRÁTIS pra quem cadastrar agora!<small>Cadastro gratuito pra todos • 2º mês só R$ 5 • Do 3º mês em diante, R$ 10/mês pra manter o destaque</small></div>
+<div class="launch">✅ Cadastro 100% GRÁTIS<small>Apareça no guia sem pagar nada • Só paga quem quiser o Destaque (R$ 10/mês)</small></div>
 
 <nav class="cats" id="cats" aria-label="Categorias"></nav>
 
@@ -291,9 +340,72 @@
   <p class="note">Manchetes via RSS (Google News regional; Portal de Abrantes quando o feed for confirmado no CONFIG) — título, fonte e link para a matéria original. Temperatura/vento/ondas: Open-Meteo (atribuição CC BY 4.0; conferir termos para uso comercial). Trânsito em tempo real depende de API com chave (placeholder no CONFIG); por enquanto, use o mapa acima e as manchetes de trânsito.</p>
 </section>
 
+<section class="passatempo" id="passatempo" aria-labelledby="passatempoTitle">
+  <h2 id="passatempoTitle">🎮 Passatempo</h2>
+  <p class="sub">Jogos levinhos pra distrair — funcionam <b>sem internet</b> depois da primeira visita, direto no app instalado. 📴</p>
+  <div class="game-tabs" role="tablist" aria-label="Jogos do passatempo">
+    <button class="chip active" type="button" data-game-tab="snake" role="tab" aria-selected="true">🐍 Cobrinha</button>
+    <button class="chip" type="button" data-game-tab="sudoku" role="tab" aria-selected="false">🔢 Sudoku</button>
+    <button class="chip" type="button" data-game-tab="tetris" role="tab" aria-selected="false">🧱 Tetris</button>
+    <button class="chip" type="button" data-game-tab="words" role="tab" aria-selected="false">🔤 Caça-palavras</button>
+  </div>
+
+  <div class="game-panel" data-game-panel="snake">
+    <div class="game-head"><h3>🐍 Cobrinha</h3><span class="game-score">Pontos <b id="snakeScore">0</b> • Recorde <b id="snakeBest">0</b></span></div>
+    <div class="game-stage">
+      <canvas class="game-canvas" id="snakeCanvas" width="320" height="320" aria-label="Jogo da cobrinha"></canvas>
+      <p class="game-msg" id="snakeMsg">Toque em Jogar. Use as setas, deslize na tela ou as teclas de direção.</p>
+      <div class="game-controls"><button class="game-btn primary" id="snakeStart" type="button">▶️ Jogar</button></div>
+      <div class="dpad" aria-label="Direções da cobrinha">
+        <span class="spacer"></span><button class="game-btn" type="button" data-snake-dir="up" aria-label="Cima">⬆️</button><span class="spacer"></span>
+        <button class="game-btn" type="button" data-snake-dir="left" aria-label="Esquerda">⬅️</button><button class="game-btn" type="button" data-snake-dir="down" aria-label="Baixo">⬇️</button><button class="game-btn" type="button" data-snake-dir="right" aria-label="Direita">➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-panel" data-game-panel="sudoku" hidden>
+    <div class="game-head"><h3>🔢 Sudoku</h3><span class="game-score">Erros <b id="sudokuErrors">0</b></span></div>
+    <div class="game-stage">
+      <div class="sudoku-grid" id="sudokuGrid" aria-label="Tabuleiro de Sudoku"></div>
+      <p class="game-msg" id="sudokuMsg">Toque numa casa vazia e depois num número. Cada linha, coluna e quadrado tem de 1 a 9.</p>
+      <div class="sudoku-pad" id="sudokuPad" aria-label="Números do Sudoku"></div>
+      <div class="game-controls">
+        <button class="game-btn" id="sudokuCheck" type="button">✔️ Conferir</button>
+        <button class="game-btn primary" id="sudokuNew" type="button">🔄 Novo jogo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-panel" data-game-panel="tetris" hidden>
+    <div class="game-head"><h3>🧱 Tetris</h3><span class="game-score">Pontos <b id="tetrisScore">0</b> • Linhas <b id="tetrisLines">0</b> • Recorde <b id="tetrisBest">0</b></span></div>
+    <div class="game-stage">
+      <canvas class="game-canvas" id="tetrisCanvas" width="200" height="400" aria-label="Jogo Tetris"></canvas>
+      <p class="game-msg" id="tetrisMsg">Toque em Jogar e complete linhas com as peças.</p>
+      <div class="game-controls"><button class="game-btn primary" id="tetrisStart" type="button">▶️ Jogar</button></div>
+      <div class="game-controls" aria-label="Controles do Tetris">
+        <button class="game-btn" type="button" data-tetris="left" aria-label="Esquerda">⬅️</button>
+        <button class="game-btn" type="button" data-tetris="rotate" aria-label="Girar">🔄</button>
+        <button class="game-btn" type="button" data-tetris="right" aria-label="Direita">➡️</button>
+        <button class="game-btn" type="button" data-tetris="down" aria-label="Descer">⬇️</button>
+        <button class="game-btn" type="button" data-tetris="drop" aria-label="Soltar">⏬</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-panel" data-game-panel="words" hidden>
+    <div class="game-head"><h3>🔤 Caça-palavras</h3><span class="game-score">Achadas <b id="wordsFound">0</b>/<b id="wordsTotal">0</b></span></div>
+    <div class="game-stage">
+      <ul class="word-list" id="wordList"></ul>
+      <div class="word-grid" id="wordGrid" aria-label="Grade do caça-palavras"></div>
+      <p class="game-msg" id="wordsMsg">Toque na primeira e na última letra da palavra.</p>
+      <div class="game-controls"><button class="game-btn primary" id="wordsNew" type="button">🔄 Novo jogo</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="plans" id="planos">
   <h2>Divulgue seu negócio 📣</h2>
-  <p class="sub">Apareça pra vizinhança inteira. Comece grátis — e no lançamento, o Destaque também é grátis no primeiro mês.</p>
+  <p class="sub">Cadastro grátis pra sempre. Destaque é opcional, só pra quem quer aparecer primeiro.</p>
   <div class="plan-grid">
     <div class="plan">
       <h3>🆓 Grátis</h3>
@@ -309,16 +421,15 @@
     <div class="plan hot">
       <span class="badge">MAIS VISÍVEL</span>
       <h3>⭐ Destaque</h3>
-      <div class="price">R$ 0 <small>1º mês • 2º mês R$ 5 • depois R$ 10/mês</small></div>
+      <div class="price">R$ 10 <small>/mês via Pix</small></div>
       <ul>
         <li>Tudo do plano grátis</li>
         <li>Card dourado no topo da lista e da categoria</li>
         <li>Selo “Destaque” e logo/foto em evidência no anúncio</li>
-        <li><b>1º mês grátis no lançamento</b> — sem Pix agora</li>
-        <li>2º mês: R$ 5 via Pix • 3º mês em diante: R$ 10/mês</li>
-        <li>Não pagou a mensalidade do destaque? O anúncio fica <b>oculto temporariamente</b> — sem excluir o cadastro — e volta a aparecer assim que regularizar, sem precisar cadastrar de novo</li>
+        <li>R$ 10/mês via Pix, sem fidelidade</li>
+        <li>Não renovou? Você continua no guia no plano grátis — só sai o destaque</li>
       </ul>
-      <button class="btn btn-orange" data-open-form data-plan="destaque">Quero destaque grátis no 1º mês</button>
+      <button class="btn btn-orange" data-open-form data-plan="destaque">Quero destaque</button>
     </div>
   </div>
 </section>
@@ -371,6 +482,7 @@
 
       <label for="fCategoria">Categoria <span class="req">*</span></label>
       <select id="fCategoria" class="field" required></select>
+      <div id="customCatWrap" hidden><label for="fCategoriaCustom">Sua categoria <span class="req">*</span></label><input id="fCategoriaCustom" type="text" maxlength="40" placeholder="Ex.: Corretor de imóveis, Babá, Pet shop…"><div class="hint">Não achou sua área? Crie a sua — a gente confere na aprovação.</div></div>
 
       <label for="fWhats">WhatsApp (só números, com DDD) <span class="req">*</span></label>
       <input id="fWhats" type="tel" inputmode="numeric" maxlength="15" placeholder="Ex.: 71999999999" required>
@@ -394,28 +506,14 @@
         </label>
         <label data-plan-label="destaque">
           <input type="radio" name="plano" value="destaque"> ⭐ Destaque
-          <span class="p">R$ 0 no 1º mês</span><small>Topo + card dourado • 2º mês R$ 5 • depois R$ 10/mês</small>
+          <span class="p">R$ 10/mês</span><small>Topo + selo Destaque • opcional</small>
         </label>
       </div>
 
-      <div class="pixbox" id="pixBox">
-        <b>🎉 Lançamento: Destaque GRÁTIS no 1º mês!</b><br>
-        Você não paga nada agora. Seu card dourado fica ativo por 30 dias após a aprovação.
-        Depois: <b>2º mês R$ 5,00</b> e, do <b>3º mês em diante, R$ 10,00/mês</b> via Pix — a gente te lembra no WhatsApp perto do vencimento.
-        Se a mensalidade do destaque não for paga, o anúncio fica <b>oculto temporariamente</b> (o cadastro não é excluído) e volta a ser exibido assim que você regularizar, sem novo cadastro.
-        <div class="pixkey"><code id="pixKeyText"></code>
-          <button type="button" class="btn btn-green" id="copyPix">Copiar Pix</button></div>
-        <small>Chave Pix oficial do Guia (e-mail): guiasolardacosta@gmail.com — só pra renovação futura (não pague agora).</small>
-      </div>
-
+      <div class="pixbox" id="pixBox"><b>⭐ Destaque: R$ 10,00/mês via Pix</b><br>Envie o cadastro e a gente te chama no WhatsApp pra ativar. Se não renovar, seu anúncio continua grátis, só sem destaque.<div class="pixkey"><code id="pixKeyText"></code><button type="button" class="btn btn-green" id="copyPix">Copiar Pix</button></div><small>Chave Pix oficial: guiasolardacosta@gmail.com</small></div>
       <label class="consent" id="consentBox" for="fAceite">
         <input id="fAceite" type="checkbox" required aria-required="true">
-        <span><b>Li e estou ciente dos planos e dos <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>:</b>
-        no plano <b>⭐ Destaque</b>, o <b>1º mês é grátis</b>, o <b>2º mês custa R$ 5,00</b> e, do
-        <b>3º mês em diante, R$ 10,00/mês</b> via Pix. Se eu não confirmar/pagar a mensalidade,
-        meu <b>anúncio sai do ar</b> (fica oculto temporariamente) — <b>sem excluir meu cadastro</b> —
-        e volta a ser exibido assim que eu regularizar, sem precisar cadastrar de novo.
-        No plano <b>🆓 Grátis</b> não há mensalidade. <span class="req">*</span></span>
+        <span><b>Li e estou ciente dos <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>:</b> o cadastro é <b>grátis</b>; o <b>Destaque opcional custa R$ 10,00/mês</b> via Pix e, se eu não renovar, meu anúncio continua no guia sem destaque. <span class="req">*</span></span></span>
       </label>
 
       <button class="btn btn-orange submit" type="submit" id="submitBtn">Publicar anúncio</button>
@@ -450,11 +548,11 @@ const CONFIG = {
   PIX_KEY: "guiasolardacosta@gmail.com",
   PIX_NOME: "Guia Solar da Costa",
   ADMIN_WHATSAPP: "71992756180",
-  // Planos do Destaque: 1o mes gratis, 2o mes R$ 5, 3o mes em diante R$ 10/mes.
-  DESTAQUE_PRECO_MES2: 5,
-  DESTAQUE_PRECO_MES3: 10,
-  LANCAMENTO_DESTAQUE_GRATIS: true, // 1o mes gratis
-  TERMOS_VERSAO: "2026-12-23", // versao dos Termos aceita no checkbox (registrada no cadastro)
+  // Cadastro gratis; Destaque opcional R$ 10/mes.
+  DESTAQUE_PRECO: 10,
+  
+  LANCAMENTO_DESTAQUE_GRATIS: false,
+  TERMOS_VERSAO: "2026-12-23b", // versao dos Termos aceita no checkbox (registrada no cadastro)
   // Inadimplencia do Destaque: anuncio OCULTO temporariamente (status
   // "oculto_inadimplente"), cadastro preservado; pagou, volta a exibir
   // sem novo cadastro. Plano gratis nao tem mensalidade e nao e ocultado.
@@ -477,16 +575,19 @@ const CONFIG = {
 };
 
 const CATEGORIES = [
-  { id:"todos",       label:"🌎 Todos" },
-  { id:"comida",      label:"🍕 Comida" },
-  { id:"agua-gas",    label:"💧 Água/Gás" },
-  { id:"manutencao",  label:"🔧 Manutenção" },
-  { id:"transporte",  label:"🚗 Transporte" },
-  { id:"servicos",    label:"💼 Serviços" },
-  { id:"estetica",    label:"💅 Estética" },
-  { id:"saude",       label:"🩺 Saúde" }
+  { id:"todos", label:"🌎 Todos" },{ id:"comida", label:"🍕 Comida" },
+  { id:"agua-gas", label:"💧 Água/Gás" },{ id:"manutencao", label:"🔧 Manutenção" },
+  { id:"eletricista", label:"⚡ Eletricista" },{ id:"encanador", label:"🚿 Encanador" },
+  { id:"transporte", label:"🚗 Transporte" },{ id:"automotivo", label:"🛠️ Automotivo" },
+  { id:"imoveis", label:"🏠 Imóveis / Corretor" },{ id:"servicos", label:"💼 Serviços" },
+  { id:"estetica", label:"💅 Estética" },{ id:"saude", label:"🩺 Saúde" },
+  { id:"farmacia", label:"💊 Farmácia" },{ id:"mercado", label:"🛒 Mercado" },
+  { id:"pet", label:"🐶 Pet" },{ id:"educacao", label:"📚 Educação" },
+  { id:"eventos", label:"🎉 Eventos" },{ id:"lojas", label:"🛍️ Lojas" },
+  { id:"advocacia", label:"⚖️ Advocacia" },{ id:"contabilidade", label:"🧾 Contabilidade" },
+  { id:"outra", label:"➕ Outra categoria" }
 ];
-const catLabel = id => (CATEGORIES.find(c => c.id === id) || {}).label || id;
+const catLabel = (id, custom) => id==="outra" && custom ? "➕ "+custom : ((CATEGORIES.find(c => c.id === id) || {}).label || id);
 
 /* Anúncio inicial do dono do guia (aparece mesmo com o banco vazio).
    Edite ou apague à vontade. */
@@ -656,7 +757,9 @@ function renderCats(){
     `<button class="chip ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
   ).join("");
   document.querySelectorAll("[data-cat]").forEach(b =>
-    b.addEventListener("click", () => { activeCat = b.dataset.cat; renderCats(); render(); }));
+    b.addEventListener("click", () => { activeCat = b.dataset.cat; $("#statCats").textContent = CATEGORIES.length-1;
+  $("#fCategoria").addEventListener("change",e=>{$("#customCatWrap").hidden=e.target.value!=="outra";});
+  renderCats(); render(); }));
 }
 
 function filtered(){
@@ -667,7 +770,7 @@ function filtered(){
   if (activeCat !== "todos") list = list.filter(s => s.categoria === activeCat);
   if (onlyFeat) list = list.filter(s => s.destaque);
   if (q) list = list.filter(s =>
-    norm([s.nome, s.descricao, s.tag, s.bairro, catLabel(s.categoria)].join(" ")).includes(q));
+    norm([s.nome, s.descricao, s.tag, s.bairro, s.categoria_personalizada||"", catLabel(s.categoria, s.categoria_personalizada)].join(" ")).includes(q));
   const byDate = (a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0);
   if (sort === "az") list.sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"));
   else if (sort === "recente") list.sort(byDate);
@@ -684,7 +787,7 @@ function cardHTML(s){
     <div class="card-head ${s.destaque ? "has-badge" : ""}">
       ${logoHTML(s)}
       <div class="card-title">
-        <span class="cat">${esc(catLabel(s.categoria))}</span>
+        <span class="cat">${esc(catLabel(s.categoria, s.categoria_personalizada))}</span>
         <h3>${esc(s.nome)}</h3>
       </div>
     </div>
@@ -735,8 +838,7 @@ function selectPlan(plan){
   document.querySelectorAll("[data-plan-label]").forEach(l =>
     l.classList.toggle("sel", l.dataset.planLabel === plan));
   $("#pixBox").classList.toggle("show", plan === "destaque");
-  $("#submitBtn").textContent = plan === "destaque"
-    ? (CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? "Enviar cadastro (destaque grátis 1º mês)" : "Enviar cadastro (destaque: 2º mês R$ 5, depois R$ 10/mês)") : "Publicar anúncio grátis";
+  $("#submitBtn").textContent = plan === "destaque" ? "Enviar cadastro com Destaque (R$ 10/mês)" : "Publicar anúncio grátis";
 }
 function bindOpenButtons(){
   document.querySelectorAll("[data-open-form]").forEach(b => {
@@ -750,6 +852,7 @@ async function onSubmit(e){
   const msg = $("#formMsg"); msg.className = "form-msg"; msg.textContent = "";
   const nome = $("#fNome").value.trim();
   const categoria = $("#fCategoria").value;
+  const categoria_personalizada = categoria==="outra" ? $("#fCategoriaCustom").value.trim() : "";
   const whatsapp = digits($("#fWhats").value);
   const descricao = $("#fDescricao").value.trim();
   const tag = $("#fTag").value.trim();
@@ -759,6 +862,7 @@ async function onSubmit(e){
   const fail = t => { msg.className = "form-msg err"; msg.textContent = "⚠️ " + t; };
   if (!nome) return fail("Informe o nome do negócio.");
   if (!categoria) return fail("Escolha uma categoria.");
+  if (categoria==="outra" && !categoria_personalizada) return fail("Escreva sua categoria.");
   if (whatsapp.length < 10 || whatsapp.length > 11)
     return fail("WhatsApp inválido: digite DDD + número (10 ou 11 dígitos).");
   if (!tag) return fail("Informe pelo menos uma palavra-chave.");
@@ -777,7 +881,7 @@ async function onSubmit(e){
     try { logo = await uploadLogoToStorage(nome); }
     catch(err){ console.warn("Upload da logo falhou; usando base64 reduzido.", err); }
   }
-  const item = { nome, categoria, whatsapp, descricao, tag, bairro, plano,
+  const item = { nome, categoria, categoria_personalizada, whatsapp, descricao, tag, bairro, plano,
                  logo_url:logo.logo_url, logo_path:logo.logo_path,
                  // Ciencia dos planos/Termos: aceite + data/hora + versao.
                  // No Firebase, aceite_termos_em vira serverTimestamp().
@@ -800,12 +904,8 @@ async function onSubmit(e){
 
   btn.disabled = false; selectPlan(plano);
   msg.className = "form-msg ok";
-  msg.innerHTML = plano === "destaque"
-    ? CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? `✅ <b>Cadastro enviado!</b> No lançamento seu <b>Destaque é grátis no 1º mês</b> 🎉 A gente aprova e ativa o card dourado por 30 dias. Depois: 2º mês <b>R$ ${CONFIG.DESTAQUE_PRECO_MES2},00</b> e do 3º mês em diante <b>R$ ${CONFIG.DESTAQUE_PRECO_MES3},00/mês</b> via Pix. Se não pagar a mensalidade, o anúncio fica oculto temporariamente (sem excluir o cadastro) até regularizar.` : `✅ <b>Cadastro enviado!</b> A gente aprova e te chama no WhatsApp sobre o Destaque (2º mês R$ ${CONFIG.DESTAQUE_PRECO_MES2},00; depois R$ ${CONFIG.DESTAQUE_PRECO_MES3},00/mês).`
-    : `✅ <b>Cadastro enviado!</b> ${savedRemote
-        ? "A gente confere e publica no guia, normalmente no mesmo dia."
-        : "Seu anúncio já aparece aqui neste aparelho (banco ainda não conectado — veja o README)."}`;
-  e.target.reset(); clearLogo(); selectPlan("gratis");
+  msg.innerHTML = plano === "destaque" ? `✅ <b>Cadastro enviado!</b> A gente aprova e te chama no WhatsApp pra ativar o Destaque (R$ 10/mês).` : `✅ <b>Cadastro enviado grátis!</b> A gente confere e publica no guia.`;
+  e.target.reset(); clearLogo(); selectPlan("gratis"); $("#customCatWrap").hidden=true;
   await loadSuppliers();
   toast("Cadastro enviado! 🎉");
 }
@@ -939,6 +1039,357 @@ function initPWA(){
     else toast("No iPhone: Compartilhar ⬆️ → Adicionar à Tela de Início");
   });
 }
+
+/* ---------- Passatempo: jogos leves 100% offline (sem rede, sem imagens) ---------- */
+(function initPassatempo(){
+  const $g = s => document.querySelector(s);
+  const $$g = s => [...document.querySelectorAll(s)];
+  if (!$g("#passatempo")) return;
+  let activeGame = "snake";
+
+  /* abas */
+  $$g("[data-game-tab]").forEach(tab => tab.addEventListener("click", () => {
+    activeGame = tab.dataset.gameTab;
+    $$g("[data-game-tab]").forEach(t => {
+      const on = t === tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$g("[data-game-panel]").forEach(p => p.hidden = p.dataset.gamePanel !== activeGame);
+    if (activeGame !== "snake") snakePause();
+    if (activeGame !== "tetris") tetrisPause();
+  }));
+
+  /* ================= Cobrinha ================= */
+  const sCv = $g("#snakeCanvas"), sCtx = sCv.getContext("2d");
+  const S_N = 20, S_CELL = sCv.width / S_N;
+  let snake, sDir, sNextDir, sFood, sScore, sTimer = null, sOver = false;
+  const sBest = () => +localStorage.getItem("guiaSnakeBest") || 0;
+  function snakeReset(){
+    snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    sDir = sNextDir = {x:1,y:0}; sScore = 0; sOver = false;
+    snakeFood(); snakeDraw(); snakeHud();
+    $g("#snakeMsg").textContent = "Toque em Jogar. Use as setas, deslize na tela ou as teclas de direção.";
+    $g("#snakeStart").textContent = "▶️ Jogar";
+  }
+  function snakeFood(){
+    do { sFood = {x:(Math.random()*S_N)|0, y:(Math.random()*S_N)|0}; }
+    while (snake.some(p => p.x === sFood.x && p.y === sFood.y));
+  }
+  function snakeHud(){ $g("#snakeScore").textContent = sScore; $g("#snakeBest").textContent = Math.max(sBest(), sScore); }
+  function snakeDraw(){
+    sCtx.fillStyle = "#0f172a"; sCtx.fillRect(0,0,sCv.width,sCv.height);
+    sCtx.fillStyle = "#f59e0b";
+    sCtx.beginPath(); sCtx.arc((sFood.x+.5)*S_CELL,(sFood.y+.5)*S_CELL,S_CELL*.38,0,7); sCtx.fill();
+    snake.forEach((p,i) => {
+      sCtx.fillStyle = i === 0 ? "#4ade80" : "#22c55e";
+      sCtx.fillRect(p.x*S_CELL+1, p.y*S_CELL+1, S_CELL-2, S_CELL-2);
+    });
+  }
+  function snakeStep(){
+    sDir = sNextDir;
+    const head = {x:snake[0].x+sDir.x, y:snake[0].y+sDir.y};
+    if (head.x<0||head.y<0||head.x>=S_N||head.y>=S_N||snake.some(p=>p.x===head.x&&p.y===head.y)){
+      sOver = true; snakePause();
+      if (sScore > sBest()) localStorage.setItem("guiaSnakeBest", sScore);
+      snakeHud();
+      $g("#snakeMsg").textContent = "💥 Fim de jogo! Você fez " + sScore + " pontos.";
+      $g("#snakeStart").textContent = "🔄 Jogar de novo";
+      return;
+    }
+    snake.unshift(head);
+    if (head.x === sFood.x && head.y === sFood.y){ sScore += 10; snakeFood(); snakeHud(); }
+    else snake.pop();
+    snakeDraw();
+  }
+  function snakePause(){
+    if (sTimer){ clearInterval(sTimer); sTimer = null;
+      if (!sOver) $g("#snakeStart").textContent = "▶️ Continuar"; }
+  }
+  function snakeTurn(x,y){ if (sDir.x !== -x || sDir.y !== -y) sNextDir = {x,y}; }
+  $g("#snakeStart").addEventListener("click", () => {
+    if (sTimer){ snakePause(); return; }
+    if (sOver) snakeReset();
+    sTimer = setInterval(snakeStep, 140);
+    $g("#snakeStart").textContent = "⏸️ Pausar";
+    $g("#snakeMsg").textContent = "Valendo! Pegue as bolinhas laranja 🟠";
+  });
+  const S_DIRS = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+  $$g("[data-snake-dir]").forEach(b => b.addEventListener("click", () => {
+    const d = S_DIRS[b.dataset.snakeDir]; snakeTurn(d[0], d[1]);
+  }));
+  let touchX = 0, touchY = 0;
+  sCv.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, {passive:true});
+  sCv.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+    if (Math.max(Math.abs(dx),Math.abs(dy)) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) snakeTurn(Math.sign(dx),0); else snakeTurn(0,Math.sign(dy));
+  }, {passive:true});
+  snakeReset();
+
+  /* ================= Sudoku ================= */
+  const SUDOKU_TEMPLATES = [
+    ["530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+     "534678912672195348198342567859761423426853791713924856961537284287419635345286179"],
+    ["003020600900305001001806400008102900700000008006708200002609500800203009005010300",
+     "483921657967345821251876493548132976729564138136798245372689514814253769695417382"],
+    ["200080300060070084030500209000105408000000000402706000301007040720040060004010003",
+     "245981376169273584837564219976125438513498627482736951391657842728349165654812793"]
+  ];
+  let suSolution = [], suGiven = [], suSel = -1, suErrors = 0;
+  function sudokuNew(){
+    const [puzzle, solution] = SUDOKU_TEMPLATES[(Math.random()*SUDOKU_TEMPLATES.length)|0];
+    const perm = [1,2,3,4,5,6,7,8,9].sort(() => Math.random()-.5);
+    const map = ch => ch === "0" ? 0 : perm[+ch-1];
+    suSolution = [...solution].map(map);
+    suGiven = [...puzzle].map(ch => ch !== "0");
+    suSel = -1; suErrors = 0; $g("#sudokuErrors").textContent = 0;
+    const grid = $g("#sudokuGrid"); grid.innerHTML = "";
+    [...puzzle].forEach((ch,i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sudoku-cell" + (suGiven[i] ? " given" : "");
+      b.textContent = ch === "0" ? "" : map(ch);
+      b.setAttribute("aria-label", "Linha " + ((i/9|0)+1) + " coluna " + (i%9+1));
+      b.addEventListener("click", () => {
+        suSel = i;
+        $$g(".sudoku-cell").forEach((c,j) => c.classList.toggle("selected", j === i));
+      });
+      grid.appendChild(b);
+    });
+    $g("#sudokuMsg").textContent = "Toque numa casa vazia e depois num número.";
+  }
+  const suPad = $g("#sudokuPad");
+  [1,2,3,4,5,6,7,8,9,0].forEach(n => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "game-btn"; b.textContent = n === 0 ? "⌫" : n;
+    b.setAttribute("aria-label", n === 0 ? "Apagar" : "Número " + n);
+    b.addEventListener("click", () => {
+      if (suSel < 0 || suGiven[suSel]){ $g("#sudokuMsg").textContent = "Escolha primeiro uma casa vazia 🙂"; return; }
+      const cell = $$g(".sudoku-cell")[suSel];
+      cell.textContent = n === 0 ? "" : n;
+      cell.classList.remove("error");
+      sudokuWinCheck();
+    });
+    suPad.appendChild(b);
+  });
+  function sudokuWinCheck(){
+    const cells = $$g(".sudoku-cell");
+    if (cells.every((c,i) => +c.textContent === suSolution[i]))
+      $g("#sudokuMsg").textContent = "🎉 Parabéns! Sudoku completo!";
+  }
+  $g("#sudokuCheck").addEventListener("click", () => {
+    let wrong = 0, empty = 0;
+    $$g(".sudoku-cell").forEach((c,i) => {
+      const v = +c.textContent || 0;
+      const bad = v !== 0 && v !== suSolution[i];
+      c.classList.toggle("error", bad);
+      if (bad) wrong++; if (!v) empty++;
+    });
+    suErrors += wrong; $g("#sudokuErrors").textContent = suErrors;
+    $g("#sudokuMsg").textContent = wrong ? "❌ " + wrong + " número(s) no lugar errado (em vermelho)."
+      : empty ? "✅ Até aqui tudo certo! Faltam " + empty + " casas."
+      : "🎉 Parabéns! Sudoku completo!";
+  });
+  $g("#sudokuNew").addEventListener("click", sudokuNew);
+  sudokuNew();
+
+  /* ================= Tetris ================= */
+  const tCv = $g("#tetrisCanvas"), tCtx = tCv.getContext("2d");
+  const T_COLS = 10, T_ROWS = 20, T_CELL = tCv.width / T_COLS;
+  const T_SHAPES = [
+    [[1,1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]], [[0,1,1],[1,1,0]],
+    [[1,1,0],[0,1,1]], [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]]
+  ];
+  const T_COLORS = ["#38bdf8","#facc15","#c084fc","#4ade80","#f87171","#60a5fa","#fb923c"];
+  let tBoard, tPiece, tScore, tLines, tTimer = null, tOver = false;
+  const tBest = () => +localStorage.getItem("guiaTetrisBest") || 0;
+  function tetrisReset(){
+    tBoard = Array.from({length:T_ROWS}, () => Array(T_COLS).fill(0));
+    tScore = 0; tLines = 0; tOver = false;
+    tetrisSpawn(); tetrisDraw(); tetrisHud();
+    $g("#tetrisMsg").textContent = "Toque em Jogar e complete linhas com as peças.";
+    $g("#tetrisStart").textContent = "▶️ Jogar";
+  }
+  function tetrisHud(){
+    $g("#tetrisScore").textContent = tScore;
+    $g("#tetrisLines").textContent = tLines;
+    $g("#tetrisBest").textContent = Math.max(tBest(), tScore);
+  }
+  function tetrisSpawn(){
+    const i = (Math.random()*T_SHAPES.length)|0;
+    tPiece = {shape:T_SHAPES[i].map(r => [...r]), color:i+1,
+              x:((T_COLS - T_SHAPES[i][0].length)/2)|0, y:0};
+    if (tetrisHit(tPiece.shape, tPiece.x, tPiece.y)){
+      tOver = true; tetrisPause();
+      if (tScore > tBest()) localStorage.setItem("guiaTetrisBest", tScore);
+      tetrisHud();
+      $g("#tetrisMsg").textContent = "💥 Fim de jogo! " + tScore + " pontos, " + tLines + " linhas.";
+      $g("#tetrisStart").textContent = "🔄 Jogar de novo";
+    }
+  }
+  function tetrisHit(shape, px, py){
+    return shape.some((row,y) => row.some((v,x) => v &&
+      (px+x < 0 || px+x >= T_COLS || py+y >= T_ROWS ||
+       (py+y >= 0 && tBoard[py+y][px+x]))));
+  }
+  function tetrisDraw(){
+    tCtx.fillStyle = "#0f172a"; tCtx.fillRect(0,0,tCv.width,tCv.height);
+    const drawCell = (x,y,c) => {
+      tCtx.fillStyle = T_COLORS[c-1];
+      tCtx.fillRect(x*T_CELL+1, y*T_CELL+1, T_CELL-2, T_CELL-2);
+    };
+    tBoard.forEach((row,y) => row.forEach((v,x) => { if (v) drawCell(x,y,v); }));
+    if (tPiece && !tOver)
+      tPiece.shape.forEach((row,y) => row.forEach((v,x) => {
+        if (v && tPiece.y+y >= 0) drawCell(tPiece.x+x, tPiece.y+y, tPiece.color);
+      }));
+  }
+  function tetrisLock(){
+    tPiece.shape.forEach((row,y) => row.forEach((v,x) => {
+      if (v && tPiece.y+y >= 0) tBoard[tPiece.y+y][tPiece.x+x] = tPiece.color;
+    }));
+    let cleared = 0;
+    tBoard = tBoard.filter(row => { const full = row.every(v => v); if (full) cleared++; return !full; });
+    while (tBoard.length < T_ROWS) tBoard.unshift(Array(T_COLS).fill(0));
+    if (cleared){ tLines += cleared; tScore += [0,100,300,500,800][cleared]; tetrisHud(); }
+    tetrisSpawn(); tetrisDraw();
+  }
+  function tetrisStep(){
+    if (!tetrisHit(tPiece.shape, tPiece.x, tPiece.y+1)) tPiece.y++;
+    else tetrisLock();
+    tetrisDraw();
+  }
+  function tetrisPause(){
+    if (tTimer){ clearInterval(tTimer); tTimer = null;
+      if (!tOver) $g("#tetrisStart").textContent = "▶️ Continuar"; }
+  }
+  function tetrisMove(action){
+    if (tOver || !tTimer) return;
+    if (action === "left" && !tetrisHit(tPiece.shape, tPiece.x-1, tPiece.y)) tPiece.x--;
+    if (action === "right" && !tetrisHit(tPiece.shape, tPiece.x+1, tPiece.y)) tPiece.x++;
+    if (action === "down") tetrisStep();
+    if (action === "drop"){ while (!tetrisHit(tPiece.shape, tPiece.x, tPiece.y+1)) tPiece.y++; tetrisLock(); }
+    if (action === "rotate"){
+      const rot = tPiece.shape[0].map((_,i) => tPiece.shape.map(r => r[i]).reverse());
+      if (!tetrisHit(rot, tPiece.x, tPiece.y)) tPiece.shape = rot;
+      else if (!tetrisHit(rot, tPiece.x-1, tPiece.y)){ tPiece.shape = rot; tPiece.x--; }
+      else if (!tetrisHit(rot, tPiece.x+1, tPiece.y)){ tPiece.shape = rot; tPiece.x++; }
+    }
+    tetrisDraw();
+  }
+  $g("#tetrisStart").addEventListener("click", () => {
+    if (tTimer){ tetrisPause(); return; }
+    if (tOver) tetrisReset();
+    tTimer = setInterval(tetrisStep, 550);
+    $g("#tetrisStart").textContent = "⏸️ Pausar";
+    $g("#tetrisMsg").textContent = "Valendo! Complete linhas 🧱";
+  });
+  $$g("[data-tetris]").forEach(b => b.addEventListener("click", () => tetrisMove(b.dataset.tetris)));
+  tetrisReset();
+
+  /* ================= Caça-palavras ================= */
+  const W_SIZE = 11;
+  const W_WORDS = ["SOLAR","COSTA","ABRANTES","AREMBEPE","PRAIA","PIZZA","GUIA","VIZINHO"];
+  const W_DIRS = [[1,0],[0,1],[1,1],[1,-1]];
+  let wGrid = [], wFound = new Set(), wStart = null;
+  function wordsNew(){
+    wFound = new Set(); wStart = null;
+    // tenta a grade inteira de novo se alguma palavra não couber (raro)
+    for (let attempt = 0; attempt < 50; attempt++){
+      wGrid = Array.from({length:W_SIZE}, () => Array(W_SIZE).fill(""));
+      let allPlaced = true;
+      for (const word of W_WORDS){
+        let placed = false;
+        for (let tries = 0; tries < 300 && !placed; tries++){
+          const [dx,dy] = W_DIRS[(Math.random()*W_DIRS.length)|0];
+          const x = (Math.random()*W_SIZE)|0, y = (Math.random()*W_SIZE)|0;
+          const ex = x + dx*(word.length-1), ey = y + dy*(word.length-1);
+          if (ex < 0 || ey < 0 || ex >= W_SIZE || ey >= W_SIZE) continue;
+          let ok = true;
+          for (let i = 0; i < word.length; i++){
+            const c = wGrid[y+dy*i][x+dx*i];
+            if (c && c !== word[i]){ ok = false; break; }
+          }
+          if (!ok) continue;
+          for (let i = 0; i < word.length; i++) wGrid[y+dy*i][x+dx*i] = word[i];
+          placed = true;
+        }
+        if (!placed){ allPlaced = false; break; }
+      }
+      if (allPlaced) break;
+    }
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (let y = 0; y < W_SIZE; y++)
+      for (let x = 0; x < W_SIZE; x++)
+        if (!wGrid[y][x]) wGrid[y][x] = letters[(Math.random()*26)|0];
+    const grid = $g("#wordGrid"); grid.innerHTML = "";
+    wGrid.forEach((row,y) => row.forEach((ch,x) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "word-cell"; b.textContent = ch;
+      b.dataset.x = x; b.dataset.y = y;
+      b.addEventListener("click", () => wordsPick(x,y,b));
+      grid.appendChild(b);
+    }));
+    const list = $g("#wordList"); list.innerHTML = "";
+    W_WORDS.forEach(w => {
+      const li = document.createElement("li"); li.textContent = w; li.dataset.word = w;
+      list.appendChild(li);
+    });
+    $g("#wordsFound").textContent = 0;
+    $g("#wordsTotal").textContent = W_WORDS.length;
+    $g("#wordsMsg").textContent = "Toque na primeira e na última letra da palavra.";
+  }
+  function wordsPick(x,y,btn){
+    if (!wStart){
+      wStart = {x,y};
+      $$g(".word-cell").forEach(c => c.classList.remove("start"));
+      btn.classList.add("start");
+      $g("#wordsMsg").textContent = "Agora toque na última letra…";
+      return;
+    }
+    const dx = Math.sign(x - wStart.x), dy = Math.sign(y - wStart.y);
+    const len = Math.max(Math.abs(x-wStart.x), Math.abs(y-wStart.y)) + 1;
+    const straight = dx === 0 || dy === 0 || Math.abs(x-wStart.x) === Math.abs(y-wStart.y);
+    let word = "";
+    if (straight)
+      for (let i = 0; i < len; i++) word += wGrid[wStart.y+dy*i][wStart.x+dx*i];
+    const hit = W_WORDS.find(w => !wFound.has(w) &&
+      (w === word || w === [...word].reverse().join("")));
+    if (hit){
+      wFound.add(hit);
+      for (let i = 0; i < len; i++){
+        const c = $g('.word-cell[data-x="' + (wStart.x+dx*i) + '"][data-y="' + (wStart.y+dy*i) + '"]');
+        if (c) c.classList.add("found");
+      }
+      const li = $g('#wordList li[data-word="' + hit + '"]');
+      if (li) li.classList.add("found");
+      $g("#wordsFound").textContent = wFound.size;
+      $g("#wordsMsg").textContent = wFound.size === W_WORDS.length
+        ? "🎉 Achou todas! Parabéns!"
+        : "✅ Achou " + hit + "! Faltam " + (W_WORDS.length - wFound.size) + ".";
+    } else {
+      $g("#wordsMsg").textContent = "Não é essa… tente de novo 🙂";
+    }
+    wStart = null;
+    $$g(".word-cell").forEach(c => c.classList.remove("start"));
+  }
+  $g("#wordsNew").addEventListener("click", wordsNew);
+  wordsNew();
+
+  /* teclado (desktop): setas controlam o jogo ativo */
+  document.addEventListener("keydown", e => {
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const key = e.key;
+    if (activeGame === "snake" && sTimer){
+      const map = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+      if (map[key]){ e.preventDefault(); snakeTurn(map[key][0], map[key][1]); }
+    }
+    if (activeGame === "tetris" && tTimer){
+      const map = {ArrowLeft:"left",ArrowRight:"right",ArrowDown:"down",ArrowUp:"rotate"," ":"drop"};
+      if (map[key]){ e.preventDefault(); tetrisMove(map[key]); }
+    }
+  });
+})();
 
 /* ---------- inicialização ---------- */
 document.addEventListener("DOMContentLoaded", () => {

@@ -2,7 +2,7 @@
    Estratégia: páginas = network-first (sempre fresco, cache offline);
    assets estáticos = stale-while-revalidate. APIs (Firebase, clima,
    notícias) nunca são cacheadas. Suba a versão ao mudar o site. */
-const VERSION = "guia-solar-v2";
+const VERSION = "guia-solar-v3"; // v3: aba Passatempo (jogos offline no index)
 const CORE = [
   "./", "./index.html", "./sobre.html", "./privacidade.html",
   "./contato.html", "./termos.html", "./manifest.webmanifest",
