@@ -195,6 +195,12 @@
   .pixkey code{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     background:#fff; border:1px dashed #86efac; border-radius:10px; padding:10px; font-size:.9rem}
   .pixkey button{flex:none}
+  .consent{display:flex; gap:11px; align-items:flex-start; margin-top:16px; padding:14px;
+    border:1.5px solid var(--amber); border-radius:14px; background:#fffaf0;
+    font-size:.92rem; font-weight:500; line-height:1.5; cursor:pointer}
+  .consent input{flex:none; width:22px; height:22px; margin-top:1px; accent-color:var(--orange)}
+  .consent.err{border-color:#dc2626; background:#fef2f2}
+  .consent a{color:var(--navy); font-weight:800}
   .submit{width:100%; margin-top:20px; padding:15px; font-size:1.02rem}
   .form-msg{display:none; margin-top:14px; border-radius:12px; padding:13px; font-size:.93rem}
   .form-msg.ok{display:block; background:#f0fdf4; border:1px solid #bbf7d0}
@@ -401,6 +407,16 @@
         <small>Chave Pix acima é só pra renovação futura (não pague agora).</small>
       </div>
 
+      <label class="consent" id="consentBox" for="fAceite">
+        <input id="fAceite" type="checkbox" required aria-required="true">
+        <span><b>Li e estou ciente dos planos e dos <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>:</b>
+        no plano <b>⭐ Destaque</b>, o <b>1º mês é grátis</b>, o <b>2º mês custa R$ 5,00</b> e, do
+        <b>3º mês em diante, R$ 10,00/mês</b> via Pix. Se eu não confirmar/pagar a mensalidade,
+        meu <b>anúncio sai do ar</b> (fica oculto temporariamente) — <b>sem excluir meu cadastro</b> —
+        e volta a ser exibido assim que eu regularizar, sem precisar cadastrar de novo.
+        No plano <b>🆓 Grátis</b> não há mensalidade. <span class="req">*</span></span>
+      </label>
+
       <button class="btn btn-orange submit" type="submit" id="submitBtn">Publicar anúncio</button>
       <div class="form-msg" id="formMsg"></div>
     </form>
@@ -437,6 +453,7 @@ const CONFIG = {
   DESTAQUE_PRECO_MES2: 5,
   DESTAQUE_PRECO_MES3: 10,
   LANCAMENTO_DESTAQUE_GRATIS: true, // 1o mes gratis
+  TERMOS_VERSAO: "2026-12-23", // versao dos Termos aceita no checkbox (registrada no cadastro)
   // Inadimplencia do Destaque: anuncio OCULTO temporariamente (status
   // "oculto_inadimplente"), cadastro preservado; pagou, volta a exibir
   // sem novo cadastro. Plano gratis nao tem mensalidade e nao e ocultado.
@@ -614,7 +631,8 @@ async function fetchFirebase(){
 }
 async function insertFirebase(item){
   const { db, serverTimestamp } = await getFirebase();
-  await db.collection("fornecedores").add({ ...item, created_at: serverTimestamp() });
+  await db.collection("fornecedores").add({ ...item,
+    aceite_termos_em: serverTimestamp(), created_at: serverTimestamp() });
 }
 
 async function loadSuppliers(){
@@ -743,6 +761,12 @@ async function onSubmit(e){
   if (whatsapp.length < 10 || whatsapp.length > 11)
     return fail("WhatsApp inválido: digite DDD + número (10 ou 11 dígitos).");
   if (!tag) return fail("Informe pelo menos uma palavra-chave.");
+  if (!$("#fAceite").checked){
+    $("#consentBox").classList.add("err");
+    $("#fAceite").focus();
+    return fail("Marque a caixinha de ciência dos planos e dos Termos de Uso para enviar o cadastro.");
+  }
+  $("#consentBox").classList.remove("err");
 
   const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Enviando…";
   // Logo: tenta Firebase Storage; se nao estiver pronto/falhar, guarda
@@ -754,6 +778,10 @@ async function onSubmit(e){
   }
   const item = { nome, categoria, whatsapp, descricao, tag, bairro, plano,
                  logo_url:logo.logo_url, logo_path:logo.logo_path,
+                 // Ciencia dos planos/Termos: aceite + data/hora + versao.
+                 // No Firebase, aceite_termos_em vira serverTimestamp().
+                 aceite_termos:true, aceite_termos_em:new Date().toISOString(),
+                 aceite_termos_versao:CONFIG.TERMOS_VERSAO,
                  destaque:false, aprovado:false, status:"pendente" };
 
   let savedRemote = false;
@@ -959,6 +987,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (initials && !selectedLogo) initials.textContent = initialsFor(e.target.value);
   });
   $("#supplierForm").addEventListener("submit", onSubmit);
+  $("#fAceite").addEventListener("change", e =>
+    $("#consentBox").classList.toggle("err", !e.target.checked));
   selectPlan("gratis");
 });
 </script>
