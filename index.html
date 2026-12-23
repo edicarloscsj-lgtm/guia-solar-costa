@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guia Solar da Costa — Serviços e fornecedores da região</title>
-<meta name="description" content="Encontre fornecedores e serviços no Condomínio Solar da Costa e região: comida, gás, manutenção, transporte, estética, saúde e mais. Divulgue seu negócio grátis ou em destaque por R$ 5/mês.">
+<meta name="description" content="Encontre fornecedores e serviços no Condomínio Solar da Costa e região: comida, gás, manutenção, transporte, estética, saúde e mais. Divulgue seu negócio grátis ou em destaque: 1º mês grátis, 2º mês R$ 5 e R$ 10/mês do 3º mês em diante.">
 <meta property="og:title" content="☀️ Guia Solar da Costa">
 <meta property="og:description" content="Serviços e fornecedores do condomínio e da região, direto no WhatsApp.">
 <meta property="og:type" content="website">
@@ -90,8 +90,17 @@
         background:linear-gradient(180deg,#fffaf0,#fff 55%)}
   .badge{position:absolute; top:14px; right:14px; background:linear-gradient(135deg,var(--orange),var(--amber));
          color:#fff; font-size:.7rem; font-weight:800; letter-spacing:.4px; padding:4px 10px; border-radius:999px}
+  .card-head{display:flex; align-items:center; gap:13px; min-width:0}
+  .card-head.has-badge{padding-right:82px}
+  .supplier-logo{position:relative; flex:none; width:68px; height:68px; border-radius:18px;
+    overflow:hidden; display:grid; place-items:center; color:#fff; font-weight:900;
+    font-size:1.35rem; letter-spacing:.5px; background:var(--logo-bg,var(--navy));
+    border:1px solid var(--line); box-shadow:0 4px 14px rgba(11,42,74,.14)}
+  .supplier-logo img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    background:#fff; padding:4px}
+  .card-title{min-width:0}
   .card .cat{font-size:.74rem; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--teal)}
-  .card h3{margin:0; font-size:1.12rem; line-height:1.3; padding-right:74px}
+  .card h3{margin:0; font-size:1.12rem; line-height:1.3; overflow-wrap:anywhere}
   .card .desc{margin:0; color:var(--muted); font-size:.93rem; flex:1}
   .card .meta{display:flex; flex-wrap:wrap; gap:6px; font-size:.8rem; color:var(--muted)}
   .tag{background:#eef4fa; border-radius:999px; padding:3px 10px; font-weight:600}
@@ -157,6 +166,16 @@
   textarea{resize:vertical; min-height:76px}
   input:focus,textarea:focus,select.field:focus{outline:2px solid var(--amber); border-color:transparent}
   .hint{font-size:.8rem; color:var(--muted); margin-top:4px}
+  .logo-upload{display:flex; align-items:center; gap:14px; border:1.5px dashed var(--line);
+    border-radius:16px; padding:13px; background:#fbfdff}
+  .logo-preview{position:relative; flex:none; width:78px; height:78px; border-radius:20px;
+    overflow:hidden; display:grid; place-items:center; background:linear-gradient(145deg,var(--navy),var(--teal));
+    color:#fff; font-size:1.7rem; font-weight:900; border:1px solid var(--line)}
+  .logo-preview img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; padding:4px}
+  .logo-upload-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .logo-upload-actions .btn{padding:10px 15px; font-size:.9rem}
+  .logo-file-name{font-size:.82rem; color:var(--muted); overflow-wrap:anywhere}
+  input[type=file].visually-hidden{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
   .plan-pick{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px}
   .plan-pick label{margin:0; border:1.5px solid var(--line); border-radius:14px; padding:13px; cursor:pointer; font-weight:600}
   .plan-pick input{accent-color:var(--orange); margin-right:6px}
@@ -173,6 +192,24 @@
   .form-msg{display:none; margin-top:14px; border-radius:12px; padding:13px; font-size:.93rem}
   .form-msg.ok{display:block; background:#f0fdf4; border:1px solid #bbf7d0}
   .form-msg.err{display:block; background:#fef2f2; border:1px solid #fecaca}
+  /* ---------- Região agora: notícias, trânsito e praias ---------- */
+  .region{max-width:1080px;margin:0 auto;padding:26px 16px 4px}
+  .region h2{text-align:center;margin:0 0 4px;font-size:1.45rem}
+  .region .sub{text-align:center;color:var(--muted);margin:0 0 16px}
+  .weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+  .weather{background:linear-gradient(150deg,var(--navy),#17557f);color:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .weather h3{margin:0 0 2px;font-size:1rem}
+  .weather .temp{font-size:2rem;font-weight:800;line-height:1.1}
+  .weather p{margin:4px 0 0;font-size:.88rem;opacity:.92}
+  .news-tabs{display:flex;gap:9px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .news-tabs::-webkit-scrollbar{display:none}
+  .news-list{display:grid;gap:10px}
+  .news-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .news-item a{font-weight:700;text-decoration:none;color:var(--navy)}
+  .news-item a:hover{text-decoration:underline}
+  .news-item .src{color:var(--muted);font-size:.82rem;margin-top:3px}
+  .region .note{color:var(--muted);font-size:.82rem;text-align:center;margin:12px 0 0}
+  .traffic-links{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
   .toast{position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(20px); z-index:60;
     background:var(--navy); color:#fff; padding:12px 20px; border-radius:999px; font-weight:600; font-size:.92rem;
     opacity:0; pointer-events:none; transition:all .25s; max-width:92vw; text-align:center}
@@ -205,7 +242,7 @@
     </div>
   </div>
 </header>
-<div class="launch">🎉 LANÇAMENTO: 1º mês de Destaque GRÁTIS pra quem cadastrar agora!<small>Cadastro gratuito pra todos • Destaque dourado no topo sem pagar no primeiro mês • Depois, só R$ 5/mês pra manter</small></div>
+<div class="launch">🎉 LANÇAMENTO: 1º mês de Destaque GRÁTIS pra quem cadastrar agora!<small>Cadastro gratuito pra todos • 2º mês só R$ 5 • Do 3º mês em diante, R$ 10/mês pra manter o destaque</small></div>
 
 <nav class="cats" id="cats" aria-label="Categorias"></nav>
 
@@ -221,6 +258,23 @@
 
 <main class="grid" id="grid"><div class="loading">Carregando fornecedores…</div></main>
 
+<section class="region" id="regiao" aria-labelledby="regiaoTitle">
+  <h2 id="regiaoTitle">📰 Região agora</h2>
+  <p class="sub">Notícias de Abrantes, Arembepe, Lauro de Freitas e Camaçari, com trânsito, temperatura e condições das praias.</p>
+  <div class="weather-grid" id="weatherGrid"><div class="weather"><h3>🌤️ Temperatura e praias</h3><p>Carregando condições da região…</p></div></div>
+  <div class="news-tabs" id="newsTabs" role="tablist" aria-label="Temas de notícias">
+    <button class="chip active" data-news="regiao">📰 Região</button>
+    <button class="chip" data-news="transito">🚗 Trânsito BA-099 / Estrada do Coco</button>
+    <button class="chip" data-news="praias">🏖️ Praias e Arembepe</button>
+  </div>
+  <div class="news-list" id="newsList"><div class="news-item">Carregando manchetes da região…</div></div>
+  <div class="traffic-links">
+    <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=BA-099+Estrada+do+Coco+tr%C3%A2nsito">🚗 Ver trânsito no mapa (BA-099)</a>
+    <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Praia+de+Arembepe+Cama%C3%A7ari">🏖️ Praias de Arembepe no mapa</a>
+  </div>
+  <p class="note">Manchetes via RSS (Google News regional; Portal de Abrantes quando o feed for confirmado no CONFIG) — título, fonte e link para a matéria original. Temperatura/vento/ondas: Open-Meteo (atribuição CC BY 4.0; conferir termos para uso comercial). Trânsito em tempo real depende de API com chave (placeholder no CONFIG); por enquanto, use o mapa acima e as manchetes de trânsito.</p>
+</section>
+
 <section class="plans" id="planos">
   <h2>Divulgue seu negócio 📣</h2>
   <p class="sub">Apareça pra vizinhança inteira. Comece grátis — e no lançamento, o Destaque também é grátis no primeiro mês.</p>
@@ -230,6 +284,7 @@
       <div class="price">R$ 0</div>
       <ul>
         <li>Anúncio no guia com busca e categoria</li>
+        <li>Logo ou foto do negócio no card</li>
         <li>Botão direto pro seu WhatsApp</li>
         <li>Sem prazo de validade</li>
       </ul>
@@ -238,13 +293,14 @@
     <div class="plan hot">
       <span class="badge">MAIS VISÍVEL</span>
       <h3>⭐ Destaque</h3>
-      <div class="price">R$ 0 <small>1º mês • depois R$ 5/mês</small></div>
+      <div class="price">R$ 0 <small>1º mês • 2º mês R$ 5 • depois R$ 10/mês</small></div>
       <ul>
         <li>Tudo do plano grátis</li>
         <li>Card dourado no topo da lista e da categoria</li>
-        <li>Selo “Destaque” no anúncio</li>
+        <li>Selo “Destaque” e logo/foto em evidência no anúncio</li>
         <li><b>1º mês grátis no lançamento</b> — sem Pix agora</li>
-        <li>Depois, renovação simples via Pix (R$ 5/mês)</li>
+        <li>2º mês: R$ 5 via Pix • 3º mês em diante: R$ 10/mês</li>
+        <li>Não pagou a mensalidade do destaque? O anúncio fica <b>oculto temporariamente</b> — sem excluir o cadastro — e volta a aparecer assim que regularizar, sem precisar cadastrar de novo</li>
       </ul>
       <button class="btn btn-orange" data-open-form data-plan="destaque">Quero destaque grátis no 1º mês</button>
     </div>
@@ -254,7 +310,7 @@
 <section class="how">
   <h2>Como funciona</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><p><b>Cadastre</b> seu negócio em 1 minuto: nome, categoria e WhatsApp.</p></div>
+    <div class="step"><div class="n">1</div><p><b>Cadastre</b> seu negócio em 1 minuto: nome, logo/foto, categoria e WhatsApp.</p></div>
     <div class="step"><div class="n">2</div><p><b>A gente confere</b> e publica no guia (normalmente no mesmo dia).</p></div>
     <div class="step"><div class="n">3</div><p><b>Receba pedidos</b> direto no seu WhatsApp, sem intermediário.</p></div>
   </div>
@@ -282,6 +338,20 @@
       <label for="fNome">Nome do negócio <span class="req">*</span></label>
       <input id="fNome" type="text" maxlength="80" placeholder="Ex.: Pizza da Maria" required>
 
+      <label for="fLogo">Logo ou foto do negócio <span style="color:var(--muted);font-weight:600">(opcional, recomendado)</span></label>
+      <div class="logo-upload">
+        <div class="logo-preview" id="logoPreview" aria-hidden="true"><span id="logoPreviewInitials">🖼️</span></div>
+        <div>
+          <div class="logo-upload-actions">
+            <label class="btn btn-outline" for="fLogo" style="margin:0">📷 Escolher logo/foto</label>
+            <button class="btn btn-outline" type="button" id="removeLogo" hidden>Remover</button>
+          </div>
+          <div class="logo-file-name" id="logoFileName">Sem imagem: o card mostra as iniciais do negócio.</div>
+        </div>
+      </div>
+      <input class="visually-hidden" id="fLogo" type="file" accept="image/png,image/jpeg,image/webp">
+      <div class="hint">Use sua logo ou uma foto quadrada do negócio/produto. JPG, PNG ou WebP até 5 MB; a imagem é reduzida automaticamente antes do envio.</div>
+
       <label for="fCategoria">Categoria <span class="req">*</span></label>
       <select id="fCategoria" class="field" required></select>
 
@@ -307,14 +377,15 @@
         </label>
         <label data-plan-label="destaque">
           <input type="radio" name="plano" value="destaque"> ⭐ Destaque
-          <span class="p">R$ 0 no 1º mês</span><small>Topo + card dourado • depois R$ 5/mês</small>
+          <span class="p">R$ 0 no 1º mês</span><small>Topo + card dourado • 2º mês R$ 5 • depois R$ 10/mês</small>
         </label>
       </div>
 
       <div class="pixbox" id="pixBox">
         <b>🎉 Lançamento: Destaque GRÁTIS no 1º mês!</b><br>
         Você não paga nada agora. Seu card dourado fica ativo por 30 dias após a aprovação.
-        Depois desse período, pra manter o destaque é só <b>R$ 5,00/mês via Pix</b> — a gente te lembra no WhatsApp perto do vencimento. Se não quiser renovar, seu anúncio continua no guia grátis.
+        Depois: <b>2º mês R$ 5,00</b> e, do <b>3º mês em diante, R$ 10,00/mês</b> via Pix — a gente te lembra no WhatsApp perto do vencimento.
+        Se a mensalidade do destaque não for paga, o anúncio fica <b>oculto temporariamente</b> (o cadastro não é excluído) e volta a ser exibido assim que você regularizar, sem novo cadastro.
         <div class="pixkey"><code id="pixKeyText"></code>
           <button type="button" class="btn btn-green" id="copyPix">Copiar Pix</button></div>
         <small>Chave Pix acima é só pra renovação futura (não pague agora).</small>
@@ -342,11 +413,33 @@
 const CONFIG = {
   SUPABASE_URL: "",        // ex.: "https://abcdefgh.supabase.co"
   SUPABASE_ANON_KEY: "",   // chave anon public (pode ficar no site, com RLS ligado)
+  SUPABASE_LOGO_BUCKET: "logos", // bucket publico de logos criado pelo supabase.sql; se o upload falhar, usa base64 reduzido como fallback
   PIX_KEY: "COLOQUE-SUA-CHAVE-PIX-AQUI",
   PIX_NOME: "Guia Solar da Costa",
   ADMIN_WHATSAPP: "71992756180",
-  DESTAQUE_PRECO: 5,
-  LANCAMENTO_DESTAQUE_GRATIS: true // 1o mes gratis; false = cobra Pix ja no cadastro
+  // Planos do Destaque: 1o mes gratis, 2o mes R$ 5, 3o mes em diante R$ 10/mes.
+  DESTAQUE_PRECO_MES2: 5,
+  DESTAQUE_PRECO_MES3: 10,
+  LANCAMENTO_DESTAQUE_GRATIS: true, // 1o mes gratis
+  // Inadimplencia do Destaque: anuncio OCULTO temporariamente (status
+  // "oculto_inadimplente"), cadastro preservado; pagou, volta a exibir
+  // sem novo cadastro. Plano gratis nao tem mensalidade e nao e ocultado.
+  // --- Noticias / transito / clima (APIs gratuitas, placeholders) ---
+  PORTAL_ABRANTES_RSS: "", // cole aqui a URL do RSS do Portal de Abrantes quando confirmada
+  RSS_PROXY: "https://api.allorigins.win/raw?url=", // proxy CORS gratuito p/ ler RSS no navegador (conferir termos/limites; pode trocar)
+  NEWS_QUERIES: {
+    regiao:  '(Abrantes OR Arembepe OR "Lauro de Freitas" OR Camaçari) when:7d',
+    transito:'("BA-099" OR "Estrada do Coco" OR trânsito Abrantes OR trânsito "Lauro de Freitas" OR trânsito Camaçari) when:3d',
+    praias:  '(Arembepe OR Jauá OR Guarajuba OR praia Camaçari OR "Lauro de Freitas" praia) when:7d'
+  },
+  TRAFFIC_API_URL: "", // placeholder: API de transito em tempo real (ex.: TomTom/HERE, exige chave gratuita)
+  TRAFFIC_API_KEY: "", // placeholder da chave; nunca coloque chave paga/secreta aqui
+  WEATHER_PLACES: [
+    { nome:"Vila de Abrantes", lat:-12.85, lon:-38.28 },
+    { nome:"Arembepe 🏖️",      lat:-12.77, lon:-38.18, praia:true },
+    { nome:"Lauro de Freitas",  lat:-12.89, lon:-38.33 },
+    { nome:"Camaçari",          lat:-12.70, lon:-38.32 }
+  ]
 };
 
 const CATEGORIES = [
@@ -368,13 +461,14 @@ const SEED = [{
   whatsapp:"71992756180",
   descricao:"Criação de sites, biosites e pequenos sistemas para negócios locais. Orçamento sem compromisso.",
   tag:"site, sistema, biosite, loja virtual", bairro:"Solar da Costa / região",
-  plano:"destaque", destaque:true, aprovado:true, created_at:"2026-12-23T00:00:00Z"
+  plano:"destaque", destaque:true, aprovado:true, status:"ativo", created_at:"2026-12-23T00:00:00Z"
 }];
 
 const LS_KEY = "guiaSolarFornecedores_v1";
 const $ = s => document.querySelector(s);
 let suppliers = [];
 let activeCat = "todos";
+let selectedLogo = null; // { dataUrl, blob, name } apos reducao/compressao no navegador
 
 /* ---------- utilidades ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
@@ -392,16 +486,107 @@ function toast(msg){
 }
 const supabaseOn = () => !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
 
+/* ---------- logo/foto do fornecedor ---------- */
+const LOGO_COLORS = ["#0b2a4a","#0e9594","#ff7a1a","#7c3aed","#db2777","#15803d","#b45309","#2563eb"];
+function initialsFor(nome){
+  const ignore = new Set(["de","da","do","das","dos","e","a","o"]);
+  const words = norm(nome).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w => w && !ignore.has(w));
+  const initials = (words.slice(0,2).map(w => w[0]).join("") || "GS").toUpperCase();
+  return initials;
+}
+function logoColor(nome){
+  let hash = 0;
+  for (const ch of norm(nome)) hash = ((hash << 5) - hash + ch.charCodeAt(0)) | 0;
+  return LOGO_COLORS[Math.abs(hash) % LOGO_COLORS.length];
+}
+function validLogoUrl(url){
+  return typeof url === "string" &&
+    (/^https:\/\//.test(url) || /^data:image\/(png|jpe?g|webp);base64,/.test(url));
+}
+function logoHTML(s){
+  const initials = initialsFor(s.nome);
+  const img = validLogoUrl(s.logo_url)
+    ? `<img src="${esc(s.logo_url)}" alt="Logo de ${esc(s.nome)}" loading="lazy" onerror="this.remove()">`
+    : "";
+  return `<div class="supplier-logo" style="--logo-bg:${logoColor(s.nome)}" aria-hidden="${img ? "false" : "true"}"><span>${esc(initials)}</span>${img}</div>`;
+}
+function clearLogo(){
+  selectedLogo = null;
+  const input = $("#fLogo"); if (input) input.value = "";
+  const preview = $("#logoPreview");
+  if (preview) preview.innerHTML = `<span id="logoPreviewInitials">${esc(($("#fNome")?.value || "").trim() ? initialsFor($("#fNome").value) : "🖼️")}</span>`;
+  const name = $("#logoFileName");
+  if (name) name.textContent = "Sem imagem: o card mostra as iniciais do negócio.";
+  const remove = $("#removeLogo"); if (remove) remove.hidden = true;
+}
+async function processLogoFile(file){
+  if (!file) return;
+  if (!["image/png","image/jpeg","image/webp"].includes(file.type))
+    throw new Error("Escolha uma imagem JPG, PNG ou WebP.");
+  if (file.size > 5 * 1024 * 1024)
+    throw new Error("A imagem passa de 5 MB. Escolha uma menor.");
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("Não consegui ler essa imagem."));
+      img.src = objectUrl;
+    });
+    const render = (maxSide, quality) => new Promise((resolve, reject) => {
+      const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      canvas.toBlob(blob => blob ? resolve({blob, dataUrl:canvas.toDataURL("image/jpeg", quality)})
+        : reject(new Error("Não consegui preparar a imagem.")), "image/jpeg", quality);
+    });
+    let prepared = await render(512, .84);
+    if (prepared.dataUrl.length > 180000) prepared = await render(320, .76);
+    selectedLogo = { ...prepared, name:file.name };
+    $("#logoPreview").innerHTML = `<img src="${prepared.dataUrl}" alt="Prévia da logo escolhida">`;
+    $("#logoFileName").textContent = file.name + " • imagem reduzida e pronta pro cadastro";
+    $("#removeLogo").hidden = false;
+  } finally { URL.revokeObjectURL(objectUrl); }
+}
+async function uploadLogoToStorage(nome){
+  if (!selectedLogo || !CONFIG.SUPABASE_LOGO_BUCKET) throw new Error("Storage nao configurado");
+  const slug = norm(nome).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48) || "fornecedor";
+  const path = slug + "-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
+  const base = CONFIG.SUPABASE_URL.replace(/\/$/, "");
+  const r = await fetch(base + "/storage/v1/object/" +
+      encodeURIComponent(CONFIG.SUPABASE_LOGO_BUCKET) + "/" + encodeURIComponent(path), {
+    method:"POST",
+    headers:{
+      apikey:CONFIG.SUPABASE_ANON_KEY,
+      Authorization:"Bearer " + CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type":"image/jpeg",
+      "x-upsert":"false"
+    },
+    body:selectedLogo.blob
+  });
+  if (!r.ok) throw new Error("Storage " + r.status);
+  return { logo_path:path,
+    logo_url:base + "/storage/v1/object/public/" +
+      encodeURIComponent(CONFIG.SUPABASE_LOGO_BUCKET) + "/" + encodeURIComponent(path) };
+}
+
 /* ---------- dados: Supabase (REST) com fallback localStorage ---------- */
 function loadLocal(){
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
   catch { return []; }
 }
-function saveLocal(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+function saveLocal(list){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+  catch(e){ console.warn("Sem espaco local para salvar (logo grande?).", e); }
+}
 
 async function fetchSupabase(){
   const url = CONFIG.SUPABASE_URL.replace(/\/$/, "") +
-    "/rest/v1/fornecedores?select=*&aprovado=eq.true&order=destaque.desc,created_at.desc";
+    "/rest/v1/fornecedores?select=*&aprovado=eq.true&status=eq.ativo&order=destaque.desc,created_at.desc";
   const r = await fetch(url, { headers: {
     apikey: CONFIG.SUPABASE_ANON_KEY,
     Authorization: "Bearer " + CONFIG.SUPABASE_ANON_KEY
@@ -452,7 +637,7 @@ function filtered(){
   const q = norm($("#searchInput").value.trim());
   const onlyFeat = $("#onlyFeatured").checked;
   const sort = $("#sortSel").value;
-  let list = suppliers.filter(s => s.aprovado !== false);
+  let list = suppliers.filter(s => s.aprovado !== false && (s.status || "ativo") === "ativo");
   if (activeCat !== "todos") list = list.filter(s => s.categoria === activeCat);
   if (onlyFeat) list = list.filter(s => s.destaque);
   if (q) list = list.filter(s =>
@@ -470,8 +655,13 @@ function cardHTML(s){
     .map(t => `<span class="tag">#${esc(t)}</span>`).join("");
   return `<article class="card ${s.destaque ? "featured" : ""}">
     ${s.destaque ? `<span class="badge">⭐ DESTAQUE</span>` : ""}
-    <span class="cat">${esc(catLabel(s.categoria))}</span>
-    <h3>${esc(s.nome)}</h3>
+    <div class="card-head ${s.destaque ? "has-badge" : ""}">
+      ${logoHTML(s)}
+      <div class="card-title">
+        <span class="cat">${esc(catLabel(s.categoria))}</span>
+        <h3>${esc(s.nome)}</h3>
+      </div>
+    </div>
     <p class="desc">${esc(s.descricao || "Entre em contato pelo WhatsApp para saber mais.")}</p>
     <div class="meta">${s.bairro ? `<span>📍 ${esc(s.bairro)}</span>` : ""}${tags}</div>
     <div class="actions">
@@ -483,7 +673,7 @@ function cardHTML(s){
 
 function render(){
   const list = filtered();
-  $("#statTotal").textContent = suppliers.filter(s => s.aprovado !== false).length;
+  $("#statTotal").textContent = suppliers.filter(s => s.aprovado !== false && (s.status || "ativo") === "ativo").length;
   $("#countLabel").textContent = list.length === 1 ? "1 negócio encontrado"
     : list.length + " negócios encontrados";
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
@@ -520,7 +710,7 @@ function selectPlan(plan){
     l.classList.toggle("sel", l.dataset.planLabel === plan));
   $("#pixBox").classList.toggle("show", plan === "destaque");
   $("#submitBtn").textContent = plan === "destaque"
-    ? (CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? "Enviar cadastro (destaque grátis 1º mês)" : "Enviar cadastro (destaque R$ 5/mês)") : "Publicar anúncio grátis";
+    ? (CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? "Enviar cadastro (destaque grátis 1º mês)" : "Enviar cadastro (destaque: 2º mês R$ 5, depois R$ 10/mês)") : "Publicar anúncio grátis";
 }
 function bindOpenButtons(){
   document.querySelectorAll("[data-open-form]").forEach(b => {
@@ -547,9 +737,17 @@ async function onSubmit(e){
     return fail("WhatsApp inválido: digite DDD + número (10 ou 11 dígitos).");
   if (!tag) return fail("Informe pelo menos uma palavra-chave.");
 
-  const item = { nome, categoria, whatsapp, descricao, tag, bairro, plano,
-                 destaque:false, aprovado:false };
   const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Enviando…";
+  // Logo: tenta Supabase Storage; se nao estiver pronto/falhar, guarda
+  // a imagem reduzida em base64 no proprio cadastro (fallback).
+  let logo = { logo_url:selectedLogo ? selectedLogo.dataUrl : null, logo_path:null };
+  if (selectedLogo && supabaseOn()){
+    try { logo = await uploadLogoToStorage(nome); }
+    catch(err){ console.warn("Upload da logo falhou; usando base64 reduzido.", err); }
+  }
+  const item = { nome, categoria, whatsapp, descricao, tag, bairro, plano,
+                 logo_url:logo.logo_url, logo_path:logo.logo_path,
+                 destaque:false, aprovado:false, status:"pendente" };
 
   let savedRemote = false;
   if (supabaseOn()){
@@ -559,7 +757,7 @@ async function onSubmit(e){
   if (!savedRemote){
     // Fallback local: aparece na hora neste aparelho (modo teste/sem banco)
     const local = loadLocal();
-    local.unshift({ ...item, id:"local-" + Date.now(), aprovado:true,
+    local.unshift({ ...item, id:"local-" + Date.now(), aprovado:true, status:"ativo",
                     destaque: plano === "destaque", created_at:new Date().toISOString() });
     saveLocal(local);
   }
@@ -567,15 +765,102 @@ async function onSubmit(e){
   btn.disabled = false; selectPlan(plano);
   msg.className = "form-msg ok";
   msg.innerHTML = plano === "destaque"
-    ? CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? `✅ <b>Cadastro enviado!</b> No lançamento seu <b>Destaque é grátis no 1º mês</b> 🎉 A gente aprova e ativa o card dourado por 30 dias. Depois, renovação opcional de R$ ${CONFIG.DESTAQUE_PRECO},00/mês via Pix.` : `✅ <b>Cadastro enviado!</b> Agora faça o Pix de <b>R$ ${CONFIG.DESTAQUE_PRECO},00</b> e mande o comprovante no WhatsApp do administrador.`
+    ? CONFIG.LANCAMENTO_DESTAQUE_GRATIS ? `✅ <b>Cadastro enviado!</b> No lançamento seu <b>Destaque é grátis no 1º mês</b> 🎉 A gente aprova e ativa o card dourado por 30 dias. Depois: 2º mês <b>R$ ${CONFIG.DESTAQUE_PRECO_MES2},00</b> e do 3º mês em diante <b>R$ ${CONFIG.DESTAQUE_PRECO_MES3},00/mês</b> via Pix. Se não pagar a mensalidade, o anúncio fica oculto temporariamente (sem excluir o cadastro) até regularizar.` : `✅ <b>Cadastro enviado!</b> A gente aprova e te chama no WhatsApp sobre o Destaque (2º mês R$ ${CONFIG.DESTAQUE_PRECO_MES2},00; depois R$ ${CONFIG.DESTAQUE_PRECO_MES3},00/mês).`
     : `✅ <b>Cadastro enviado!</b> ${savedRemote
         ? "A gente confere e publica no guia, normalmente no mesmo dia."
         : "Seu anúncio já aparece aqui neste aparelho (banco ainda não conectado — veja o README)."}`;
-  e.target.reset(); selectPlan("gratis");
+  e.target.reset(); clearLogo(); selectPlan("gratis");
   await loadSuppliers();
   toast("Cadastro enviado! 🎉");
 }
 
+
+/* ---------- Região agora: notícias RSS, trânsito e clima/praias ---------- */
+function googleNewsRss(query){
+  return "https://news.google.com/rss/search?q=" + encodeURIComponent(query) +
+         "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+}
+async function fetchRssItems(url, limit){
+  const proxied = CONFIG.RSS_PROXY ? CONFIG.RSS_PROXY + encodeURIComponent(url) : url;
+  const r = await fetch(proxied);
+  if (!r.ok) throw new Error("RSS " + r.status);
+  const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+  return [...xml.querySelectorAll("item")].slice(0, limit).map(it => ({
+    titulo: it.querySelector("title")?.textContent?.trim() || "Sem título",
+    link: it.querySelector("link")?.textContent?.trim() || "#",
+    fonte: it.querySelector("source")?.textContent?.trim() || "Google News",
+    data: it.querySelector("pubDate")?.textContent?.trim() || ""
+  }));
+}
+async function loadNews(tema){
+  const box = $("#newsList");
+  box.innerHTML = '<div class="news-item">Carregando manchetes…</div>';
+  try {
+    let items = [];
+    if (tema === "regiao" && CONFIG.PORTAL_ABRANTES_RSS)
+      items = items.concat(await fetchRssItems(CONFIG.PORTAL_ABRANTES_RSS, 4));
+    items = items.concat(await fetchRssItems(googleNewsRss(CONFIG.NEWS_QUERIES[tema]), 8));
+    const seen = new Set();
+    items = items.filter(i => !seen.has(i.titulo) && seen.add(i.titulo)).slice(0, 8);
+    box.innerHTML = items.length ? items.map(i => {
+      const d = i.data ? new Date(i.data) : null;
+      const quando = d && !isNaN(d) ? d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
+      return `<div class="news-item"><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.titulo)}</a>
+        <div class="src">${esc(i.fonte)}${quando ? " • " + quando : ""}</div></div>`;
+    }).join("") : '<div class="news-item">Nenhuma manchete encontrada agora. Tente de novo mais tarde.</div>';
+  } catch(e){
+    console.warn("Notícias indisponíveis", e);
+    box.innerHTML = '<div class="news-item">⚠️ Manchetes temporariamente indisponíveis. ' +
+      '<a href="https://news.google.com/search?q=' + encodeURIComponent(CONFIG.NEWS_QUERIES[tema]) +
+      '&hl=pt-BR&gl=BR&ceid=BR:pt-419" target="_blank" rel="noopener">Ver notícias da região no Google News</a></div>';
+  }
+}
+const WMO = {0:"☀️ Céu limpo",1:"🌤️ Predom. limpo",2:"⛅ Parcialmente nublado",3:"☁️ Nublado",
+  45:"🌫️ Névoa",48:"🌫️ Névoa",51:"🌦️ Garoa fraca",53:"🌦️ Garoa",55:"🌦️ Garoa forte",
+  61:"🌧️ Chuva fraca",63:"🌧️ Chuva",65:"🌧️ Chuva forte",80:"🌦️ Pancadas fracas",
+  81:"🌧️ Pancadas",82:"⛈️ Pancadas fortes",95:"⛈️ Tempestade",96:"⛈️ Tempestade",99:"⛈️ Tempestade"};
+async function loadWeather(){
+  const grid = $("#weatherGrid");
+  try {
+    const cards = await Promise.all(CONFIG.WEATHER_PLACES.map(async place => {
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.lat +
+        "&longitude=" + place.lon +
+        "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+        "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max" +
+        "&timezone=America%2FBahia&forecast_days=1";
+      const r = await fetch(url); if (!r.ok) throw new Error("clima " + r.status);
+      const j = await r.json(), c = j.current || {}, d = j.daily || {};
+      let praia = "";
+      if (place.praia){
+        try {
+          const mr = await fetch("https://marine-api.open-meteo.com/v1/marine?latitude=" + place.lat +
+            "&longitude=" + place.lon + "&current=wave_height,wave_period,sea_surface_temperature&timezone=America%2FBahia");
+          if (mr.ok){ const m = (await mr.json()).current || {};
+            if (m.wave_height != null) praia = `<p>🌊 Ondas ~${Number(m.wave_height).toFixed(1).replace(".",",")} m` +
+              (m.sea_surface_temperature != null ? ` • Mar ~${Math.round(m.sea_surface_temperature)}°C` : "") + "</p>"; }
+        } catch(e){ /* mar opcional */ }
+      }
+      return `<div class="weather"><h3>${esc(place.nome)}</h3>
+        <div class="temp">${Math.round(c.temperature_2m)}°C</div>
+        <p>${WMO[c.weather_code] || "🌤️"} • Sensação ${Math.round(c.apparent_temperature)}°C • Umidade ${Math.round(c.relative_humidity_2m)}%</p>
+        <p>💨 Vento ${Math.round(c.wind_speed_10m)} km/h • Hoje ${Math.round(d.temperature_2m_min?.[0])}°–${Math.round(d.temperature_2m_max?.[0])}°C` +
+        (d.precipitation_probability_max?.[0] != null ? ` • 🌧️ Chuva ${d.precipitation_probability_max[0]}%` : "") +
+        (d.uv_index_max?.[0] != null ? ` • ☀️ UV máx ${Math.round(d.uv_index_max[0])}` : "") + `</p>${praia}</div>`;
+    }));
+    grid.innerHTML = cards.join("");
+  } catch(e){
+    console.warn("Clima indisponível", e);
+    grid.innerHTML = '<div class="weather"><h3>🌤️ Temperatura e praias</h3><p>Condições temporariamente indisponíveis.</p></div>';
+  }
+}
+function initRegion(){
+  document.querySelectorAll("[data-news]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-news]").forEach(x => x.classList.toggle("active", x === b));
+    loadNews(b.dataset.news);
+  }));
+  loadNews("regiao");
+  loadWeather();
+}
 
 /* ---------- contador de visitas ---------- */
 const LS_VISITS="guiaSolarVisitas_v1", LS_VISITED="guiaSolarVisitouHoje";
@@ -622,6 +907,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bindOpenButtons();
   registerVisit();
   loadSuppliers();
+  initRegion();
 
   $("#searchForm").addEventListener("submit", e => {
     e.preventDefault(); render();
@@ -638,6 +924,19 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#copyPix").addEventListener("click", async () => {
     await navigator.clipboard.writeText(CONFIG.PIX_KEY);
     toast("Chave Pix copiada! 📋");
+  });
+  $("#fLogo").addEventListener("change", async e => {
+    const msg = $("#formMsg");
+    try { await processLogoFile(e.target.files[0]); }
+    catch(err){
+      clearLogo();
+      msg.className = "form-msg err"; msg.textContent = "⚠️ " + err.message;
+    }
+  });
+  $("#removeLogo").addEventListener("click", clearLogo);
+  $("#fNome").addEventListener("input", e => {
+    const initials = $("#logoPreviewInitials");
+    if (initials && !selectedLogo) initials.textContent = initialsFor(e.target.value);
   });
   $("#supplierForm").addEventListener("submit", onSubmit);
   selectPlan("gratis");
