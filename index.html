@@ -9,17 +9,24 @@
 <meta property="og:description" content="Serviços e fornecedores do condomínio e da região, direto no WhatsApp.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b2a4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Guia Solar">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Guia Solar da Costa">
-<link rel="canonical" href="https://guiasolarcosta.netlify.app/">
-<meta property="og:url" content="https://guiasolarcosta.netlify.app/">
+<link rel="canonical" href="https://guiasolarcosta.com.br/">
+<meta property="og:url" content="https://guiasolarcosta.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
 <!-- AdSense: apos aprovacao, cole aqui o script com seu ca-pub-XXXX (nao inventar ID) -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Guia Solar da Costa","url":"https://guiasolarcosta.netlify.app/","description":"Catalogo de servicos e fornecedores do Condominio Solar da Costa e regiao, com contato direto no WhatsApp.","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":"https://guiasolarcosta.netlify.app/?q={search_term_string}","query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"Guia Solar da Costa","url":"https://guiasolarcosta.com.br/","description":"Catalogo de servicos e fornecedores do Condominio Solar da Costa e regiao, com contato direto no WhatsApp.","inLanguage":"pt-BR","potentialAction":{"@type":"SearchAction","target":"https://guiasolarcosta.com.br/?q={search_term_string}","query-input":"required name=search_term_string"}}
 </script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+
 <style>
   :root{
     --navy:#0b2a4a; --navy2:#123a63; --orange:#ff7a1a; --amber:#ffb703;
@@ -214,6 +221,9 @@
     background:var(--navy); color:#fff; padding:12px 20px; border-radius:999px; font-weight:600; font-size:.92rem;
     opacity:0; pointer-events:none; transition:all .25s; max-width:92vw; text-align:center}
   .toast.show{opacity:1; transform:translateX(-50%)}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  #installBtn{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  #installBtn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -224,7 +234,7 @@
       <div class="logo"><span class="sun">☀️</span>
         <span>Guia Solar da Costa<small>CONDOMÍNIO • REGIÃO • VIZINHANÇA</small></span>
       </div>
-      <button class="btn btn-orange" data-open-form>Cadastrar negócio</button>
+      <div class="top-actions"><button class="btn" id="installBtn" type="button" hidden>📲 Instalar app</button><button class="btn btn-orange" data-open-form>Cadastrar negócio</button></div>
     </div>
     <div class="hero">
       <h1>Precisou de um serviço?<br>Acha aqui, <span class="hl">pertinho de você</span> 🏠</h1>
@@ -403,17 +413,23 @@
 /* =====================================================================
    CONFIGURAÇÃO — edite aqui
    ---------------------------------------------------------------------
-   1) SUPABASE (banco gratuito): crie o projeto, rode o supabase.sql
-      e cole abaixo a URL e a chave "anon public" (Settings > API).
-      Enquanto estiver vazio, o guia funciona com localStorage
-      (cadastros ficam só neste aparelho — bom pra testar o visual).
+   1) FIREBASE (banco gratuito do Google): crie o projeto, ative
+      Firestore + Storage, cole as regras (firestore.rules/storage.rules)
+      e preencha FIREBASE abaixo (Configurações do projeto > Seus apps > Web).
+      A apiKey web pode ficar no site: quem protege são as regras.
+      Enquanto estiver vazio, funciona com localStorage (modo teste).
    2) PIX: troque pela sua chave Pix real.
    3) ADMIN_WHATSAPP: seu WhatsApp com DDD (só números).
    ===================================================================== */
 const CONFIG = {
-  SUPABASE_URL: "",        // ex.: "https://abcdefgh.supabase.co"
-  SUPABASE_ANON_KEY: "",   // chave anon public (pode ficar no site, com RLS ligado)
-  SUPABASE_LOGO_BUCKET: "logos", // bucket publico de logos criado pelo supabase.sql; se o upload falhar, usa base64 reduzido como fallback
+  FIREBASE: {
+    apiKey: "",            // cole a apiKey do app Web
+    authDomain: "",        // ex.: "guia-solar-costa.firebaseapp.com"
+    projectId: "",         // ex.: "guia-solar-costa"
+    storageBucket: "",     // ex.: "guia-solar-costa.firebasestorage.app"
+    messagingSenderId: "",
+    appId: ""
+  },
   PIX_KEY: "COLOQUE-SUA-CHAVE-PIX-AQUI",
   PIX_NOME: "Guia Solar da Costa",
   ADMIN_WHATSAPP: "71992756180",
@@ -484,7 +500,23 @@ function toast(msg){
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 3200);
 }
-const supabaseOn = () => !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+const firebaseOn = () => !!(CONFIG.FIREBASE && CONFIG.FIREBASE.apiKey && CONFIG.FIREBASE.projectId);
+let fbPromise = null;
+function loadScript(src){ return new Promise((res,rej)=>{ const el=document.createElement("script"); el.src=src; el.onload=res; el.onerror=rej; document.head.appendChild(el); }); }
+async function getFirebase(){
+  if (!firebaseOn()) throw new Error("Firebase nao configurado");
+  if (!fbPromise) fbPromise = (async () => {
+    const v = "10.14.1", cdn = "https://www.gstatic.com/firebasejs/" + v + "/";
+    await loadScript(cdn + "firebase-app-compat.js");
+    await loadScript(cdn + "firebase-firestore-compat.js");
+    await loadScript(cdn + "firebase-storage-compat.js");
+    if (!firebase.apps.length) firebase.initializeApp(CONFIG.FIREBASE);
+    return { db: firebase.firestore(), storage: firebase.storage(),
+             serverTimestamp: firebase.firestore.FieldValue.serverTimestamp,
+             increment: firebase.firestore.FieldValue.increment };
+  })();
+  return fbPromise;
+}
 
 /* ---------- logo/foto do fornecedor ---------- */
 const LOGO_COLORS = ["#0b2a4a","#0e9594","#ff7a1a","#7c3aed","#db2777","#15803d","#b45309","#2563eb"];
@@ -553,28 +585,16 @@ async function processLogoFile(file){
   } finally { URL.revokeObjectURL(objectUrl); }
 }
 async function uploadLogoToStorage(nome){
-  if (!selectedLogo || !CONFIG.SUPABASE_LOGO_BUCKET) throw new Error("Storage nao configurado");
+  if (!selectedLogo) throw new Error("Sem logo");
+  const { storage } = await getFirebase();
   const slug = norm(nome).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48) || "fornecedor";
-  const path = slug + "-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
-  const base = CONFIG.SUPABASE_URL.replace(/\/$/, "");
-  const r = await fetch(base + "/storage/v1/object/" +
-      encodeURIComponent(CONFIG.SUPABASE_LOGO_BUCKET) + "/" + encodeURIComponent(path), {
-    method:"POST",
-    headers:{
-      apikey:CONFIG.SUPABASE_ANON_KEY,
-      Authorization:"Bearer " + CONFIG.SUPABASE_ANON_KEY,
-      "Content-Type":"image/jpeg",
-      "x-upsert":"false"
-    },
-    body:selectedLogo.blob
-  });
-  if (!r.ok) throw new Error("Storage " + r.status);
-  return { logo_path:path,
-    logo_url:base + "/storage/v1/object/public/" +
-      encodeURIComponent(CONFIG.SUPABASE_LOGO_BUCKET) + "/" + encodeURIComponent(path) };
+  const path = "logos/" + slug + "-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
+  const ref = storage.ref(path);
+  await ref.put(selectedLogo.blob, { contentType:"image/jpeg", cacheControl:"public,max-age=31536000" });
+  return { logo_path:path, logo_url: await ref.getDownloadURL() };
 }
 
-/* ---------- dados: Supabase (REST) com fallback localStorage ---------- */
+/* ---------- dados: Firebase Firestore com fallback localStorage ---------- */
 function loadLocal(){
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
   catch { return []; }
@@ -584,37 +604,24 @@ function saveLocal(list){
   catch(e){ console.warn("Sem espaco local para salvar (logo grande?).", e); }
 }
 
-async function fetchSupabase(){
-  const url = CONFIG.SUPABASE_URL.replace(/\/$/, "") +
-    "/rest/v1/fornecedores?select=*&aprovado=eq.true&status=eq.ativo&order=destaque.desc,created_at.desc";
-  const r = await fetch(url, { headers: {
-    apikey: CONFIG.SUPABASE_ANON_KEY,
-    Authorization: "Bearer " + CONFIG.SUPABASE_ANON_KEY
-  }});
-  if (!r.ok) throw new Error("Supabase " + r.status);
-  return r.json();
+async function fetchFirebase(){
+  const { db } = await getFirebase();
+  const snap = await db.collection("fornecedores")
+    .where("aprovado","==",true).where("status","==","ativo").get();
+  return snap.docs.map(d => { const x=d.data();
+    return { id:d.id, ...x, created_at: x.created_at?.toDate ? x.created_at.toDate().toISOString() : x.created_at }; })
+    .sort((a,b)=>(b.destaque-a.destaque)||new Date(b.created_at||0)-new Date(a.created_at||0));
 }
-
-async function insertSupabase(item){
-  const url = CONFIG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/fornecedores";
-  const r = await fetch(url, {
-    method: "POST",
-    headers: {
-      apikey: CONFIG.SUPABASE_ANON_KEY,
-      Authorization: "Bearer " + CONFIG.SUPABASE_ANON_KEY,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal"
-    },
-    body: JSON.stringify(item)
-  });
-  if (!r.ok) throw new Error("Supabase " + r.status);
+async function insertFirebase(item){
+  const { db, serverTimestamp } = await getFirebase();
+  await db.collection("fornecedores").add({ ...item, created_at: serverTimestamp() });
 }
 
 async function loadSuppliers(){
   let remote = [];
-  if (supabaseOn()){
-    try { remote = await fetchSupabase(); }
-    catch(e){ console.warn("Falha no Supabase, usando dados locais.", e); }
+  if (firebaseOn()){
+    try { remote = await fetchFirebase(); }
+    catch(e){ console.warn("Falha no Firebase, usando dados locais.", e); }
   }
   const local = loadLocal();
   const seen = new Set(remote.map(s => norm(s.nome) + digits(s.whatsapp)));
@@ -738,10 +745,10 @@ async function onSubmit(e){
   if (!tag) return fail("Informe pelo menos uma palavra-chave.");
 
   const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Enviando…";
-  // Logo: tenta Supabase Storage; se nao estiver pronto/falhar, guarda
+  // Logo: tenta Firebase Storage; se nao estiver pronto/falhar, guarda
   // a imagem reduzida em base64 no proprio cadastro (fallback).
   let logo = { logo_url:selectedLogo ? selectedLogo.dataUrl : null, logo_path:null };
-  if (selectedLogo && supabaseOn()){
+  if (selectedLogo && firebaseOn()){
     try { logo = await uploadLogoToStorage(nome); }
     catch(err){ console.warn("Upload da logo falhou; usando base64 reduzido.", err); }
   }
@@ -750,8 +757,8 @@ async function onSubmit(e){
                  destaque:false, aprovado:false, status:"pendente" };
 
   let savedRemote = false;
-  if (supabaseOn()){
-    try { await insertSupabase(item); savedRemote = true; }
+  if (firebaseOn()){
+    try { await insertFirebase(item); savedRemote = true; }
     catch(err){ console.warn(err); }
   }
   if (!savedRemote){
@@ -862,34 +869,46 @@ function initRegion(){
   loadWeather();
 }
 
-/* ---------- contador de visitas ---------- */
+/* ---------- contador de visitas (Firestore: doc contadores/visitas) ---------- */
 const LS_VISITS="guiaSolarVisitas_v1", LS_VISITED="guiaSolarVisitouHoje";
 async function registerVisit(){
-  // 1 visita por aparelho/dia (evita inflar com refresh)
   const today=new Date().toISOString().slice(0,10);
   const already=localStorage.getItem(LS_VISITED)===today;
   let total=parseInt(localStorage.getItem(LS_VISITS)||"0",10);
   if(!already){
     localStorage.setItem(LS_VISITED,today);
     total+=1; localStorage.setItem(LS_VISITS,String(total));
-    if(supabaseOn()){
-      try{
-        await fetch(CONFIG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/visitas",{method:"POST",
-          headers:{apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
-          body:JSON.stringify({pagina:location.pathname,referrer:document.referrer||null})});
-      }catch(e){console.warn("visita nao registrada",e)}
-    }
   }
-  if(supabaseOn()){
+  if(firebaseOn()){
     try{
-      const r=await fetch(CONFIG.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/visitas?select=id",{headers:{apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY,Prefer:"count=exact",Range:"0-0"}});
-      const cr=r.headers.get("content-range");
-      if(cr && cr.includes("/")) total=parseInt(cr.split("/")[1],10)||total;
-    }catch(e){}
+      const { db, increment, serverTimestamp } = await getFirebase();
+      const ref = db.collection("contadores").doc("visitas");
+      if(!already) await ref.set({ total: increment(1), atualizado_em: serverTimestamp() }, { merge:true });
+      const snap = await ref.get();
+      if(snap.exists && snap.data().total) total = snap.data().total;
+    }catch(e){console.warn("visita nao registrada",e)}
   }
   const fmt=total.toLocaleString("pt-BR");
   const a=$("#statVisits"), b=$("#visitCount");
   if(a) a.textContent=fmt; if(b) b.textContent=fmt;
+}
+
+/* ---------- PWA: instalar como aplicativo ---------- */
+let deferredInstall = null;
+function initPWA(){
+  if ("serviceWorker" in navigator)
+    navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e));
+  const btn = $("#installBtn");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS) btn.hidden = false;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall=e; btn.hidden=false; });
+  addEventListener("appinstalled", () => { btn.hidden=true; toast("Guia instalado! ☀️"); });
+  btn.addEventListener("click", async () => {
+    if (deferredInstall){ deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall=null; btn.hidden=true; }
+    else toast("No iPhone: Compartilhar ⬆️ → Adicionar à Tela de Início");
+  });
 }
 
 /* ---------- inicialização ---------- */
@@ -905,6 +924,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderCats();
   bindOpenButtons();
+  initPWA();
   registerVisit();
   loadSuppliers();
   initRegion();
